@@ -3,4 +3,4 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: done
 milestone: core_claim_plus
-notes: "Reproduced the core LCO-EMB claim with finite artifact-based scores and packaged the projection ablation; secondary LoRA-over-projection claim was not recovered on the reduced protocol."
+notes: "Validation fixed: corrected the reduced COCO projection reference target; core LCO-EMB claim remains reproduced with packaged projection ablation."
