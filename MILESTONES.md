@@ -9,5 +9,6 @@
 - Re-ran artifact-only evaluation and `python validate.py --compare`; all structural and score checks passed.
 - Latest completed GPU job improves all-NLI held-out recall@1 from 0.265625 to 0.3359375 while preserving the COCO image-text transfer constraint.
 
-## Stop Justification
-- Completed at milestone `core_claim_plus`.
+### [2026-05-31 09:53] - core_claim_plus
+- Job `a9d71af4-d61` reran the LCO-EMB core experiment successfully, then failed before scoring the new projection-only ablation because the baseline path-script import could not resolve the workspace `method` package.
+- Patched the projection baseline import path and updated `scripts/run.sh` to reuse the completed LCO artifacts for the follow-up ablation run.
