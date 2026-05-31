@@ -3,6 +3,6 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
 gpus: 1
-test: true
+test: false
 milestone: core_claim_plus
-notes: "Retry after fixing the projection baseline import path. scripts/run.sh should reuse completed LCO artifacts and run only the projection ablation plus evaluation."
+notes: "Run the larger two-epoch LoRA scale-up candidate in outputs/lco_emb_scaleup and write scoring/scores_scaleup.json to test whether the LoRA-over-projection secondary claim can be recovered."
