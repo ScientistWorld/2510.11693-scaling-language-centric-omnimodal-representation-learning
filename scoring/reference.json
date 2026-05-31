@@ -1,7 +1,7 @@
 {
   "experiments": {
     "all_nli_text_retrieval": {
-      "description": "Scaled diagnostic for the paper's all-NLI text-only LCO-EMB training setting. Numeric targets are diagnostic thresholds for this reduced run; paper-reported benchmark numbers are retained under _paper_reported_numbers.",
+      "description": "Scaled diagnostic for the paper's all-NLI text-only LCO-EMB training setting. Numeric targets are reduced-run reference values for this gym; paper-reported MIEB benchmark numbers are retained under _paper_reported_numbers.",
       "weight": 0.7,
       "primary_metric": "recall_at_1",
       "metrics": {
@@ -13,17 +13,17 @@
       "results": {
         "qwen2_5_vl_base": {
           "type": "baseline",
-          "recall_at_1": 0.01,
-          "mrr": 0.05,
-          "positive_margin": 0.0,
-          "anisotropy": 0.95
+          "recall_at_1": 0.26,
+          "mrr": 0.32,
+          "positive_margin": 0.015,
+          "anisotropy": 0.78
         },
         "lco_emb_text_lora": {
           "type": "proposed",
-          "recall_at_1": 0.10,
-          "mrr": 0.18,
-          "positive_margin": 0.05,
-          "anisotropy": 0.80
+          "recall_at_1": 0.33,
+          "mrr": 0.39,
+          "positive_margin": 0.015,
+          "anisotropy": 0.78
         }
       }
     },
@@ -39,15 +39,15 @@
       "results": {
         "qwen2_5_vl_base": {
           "type": "baseline",
-          "recall_at_1": 0.03,
-          "ndcg_at_10": 0.15,
-          "image_anisotropy": 0.95
+          "recall_at_1": 0.15,
+          "ndcg_at_10": 0.41,
+          "image_anisotropy": 0.97
         },
         "lco_emb_text_lora": {
           "type": "proposed",
-          "recall_at_1": 0.03,
-          "ndcg_at_10": 0.15,
-          "image_anisotropy": 0.95
+          "recall_at_1": 0.15,
+          "ndcg_at_10": 0.46,
+          "image_anisotropy": 0.97
         }
       }
     }

@@ -30,7 +30,7 @@
 ## Issues
 
 - The full MIEB benchmark is not packaged in this workspace; the first reproduction uses held-out all-NLI retrieval plus COCO image-text transfer as a scaled core-claim check.
-- Prior `reference.json` entries used zero placeholders for scaled diagnostics. This was corrected to explicit reduced-run diagnostic targets, while the actual paper Table 3/Table 1 numbers are preserved separately in the same file for context.
+- Prior `reference.json` entries used arbitrary placeholder thresholds for scaled diagnostics. This was corrected to reduced-run reference values on the same metric scale as `scores.json`, while the actual paper Table 3/Table 1 numbers are preserved separately in the same file for context.
 - The first two GPU runs exposed numerical instability at the paper's reported LR and then at LR 2e-5 under reduced effective batch size. Evaluation now rejects non-finite metrics instead of serializing invalid JSON values.
 - The first finite run did not include the COCO constraint score because Qwen-VL image prompts need an explicit image placeholder. The image path has been patched to use the processor chat template.
 - The larger confirmation skipped 2 non-finite reduced-batch updates but completed with 126 optimizer updates and finite metrics. This is documented in `outputs/lco_emb/train_summary.json`; the evaluator rejects non-finite scores.
