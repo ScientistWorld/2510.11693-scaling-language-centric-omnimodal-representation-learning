@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: pending
 gpus: 1
 test: false
-milestone: core_claim_plus
-notes: "Continuation audit restored core_claim_plus. The method is the actual LCO-EMB LoRA contrastive decoder adaptation, scripts/evaluate.sh regenerates artifact-derived scores, and python validate.py --compare passes."
+milestone: core_claim
+notes: ""
