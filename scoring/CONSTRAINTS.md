@@ -3,15 +3,15 @@
 ## Model
 
 Use the provided Qwen2.5-VL-3B-Instruct backbone from
-`data/downloads/qwen2.5-vl-3b-instruct`. The paper's claim is about adapting an
-existing multimodal generative decoder for embedding, not about replacing it
-with a larger or embedding-specialized architecture.
+`data/downloads/qwen2.5-vl-3b-instruct`. The benchmark is about improving the
+embedding behavior of a fixed multimodal model, not replacing it with a larger
+or embedding-specialized architecture.
 
 ## Data
 
-Use only the provided all-NLI triplet split for contrastive adaptation and the
+Use only the provided all-NLI triplet split for training or calibration and the
 provided COCO 2017 validation captions/images for cross-modal evaluation. Do
-not add external labeled retrieval data, larger contrastive corpora, or extra
+not add external labeled retrieval data, larger supervised corpora, or extra
 caption datasets.
 
 The standardized reduced run uses:

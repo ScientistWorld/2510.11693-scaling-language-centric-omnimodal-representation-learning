@@ -9,6 +9,16 @@ import math
 from pathlib import Path
 
 
+WORKSPACE = Path("/home/user")
+
+CANONICAL_ALIASES = {
+    "outputs/lco_emb/base": "qwen2_5_vl_base",
+    "outputs/lco_emb/lco_text_lora": "lco_emb_text_lora",
+    "outputs/baseline/base": "standalone_base_baseline",
+    "outputs/projection_text_projection/linear_projection_text": "linear_projection_text",
+}
+
+
 def load_metrics(path: Path) -> dict:
     if not path.exists():
         return {}
@@ -47,23 +57,93 @@ def collect_run(run_dir: Path) -> dict[str, dict[str, float]]:
     return results
 
 
+def sanitize_name(raw: str) -> str:
+    cleaned = [ch if ch.isalnum() else "_" for ch in raw.strip()]
+    return "".join(cleaned).strip("_") or "method"
+
+
+def method_name_for(path: Path) -> str:
+    resolved = path.resolve()
+    try:
+        rel = resolved.relative_to(WORKSPACE).as_posix()
+    except ValueError:
+        rel = resolved.as_posix()
+    if rel in CANONICAL_ALIASES:
+        return CANONICAL_ALIASES[rel]
+    parts = Path(rel).parts
+    if parts and parts[0] == "outputs":
+        if path.name == "base" and len(parts) > 2:
+            return sanitize_name("__".join(parts[1:]))
+        return sanitize_name(path.name)
+    return sanitize_name("__".join(parts))
+
+
+def has_artifacts(path: Path) -> bool:
+    return (path / "metrics.json").exists()
+
+
+def discover_method_dirs(roots: list[Path]) -> dict[str, Path]:
+    discovered: dict[str, Path] = {}
+    collisions: dict[str, list[Path]] = {}
+
+    for root in sorted({p.resolve() for p in roots}):
+        if not root.exists():
+            continue
+        candidates = [root] if root.is_dir() else []
+        if root.is_dir():
+            candidates.extend(p for p in root.rglob("*") if p.is_dir())
+        for candidate in sorted(candidates):
+            if not has_artifacts(candidate):
+                continue
+            name = method_name_for(candidate)
+            if name in discovered and discovered[name] != candidate:
+                collisions.setdefault(name, [discovered[name]]).append(candidate)
+                continue
+            discovered[name] = candidate
+
+    for name, paths in collisions.items():
+        discovered.pop(name, None)
+        for path in paths:
+            resolved = path.resolve()
+            try:
+                rel = resolved.relative_to(WORKSPACE).as_posix()
+            except ValueError:
+                rel = resolved.as_posix()
+            rel_name = sanitize_name(rel)
+            discovered[rel_name] = path
+
+    return dict(sorted(discovered.items()))
+
+
+def default_roots(args: argparse.Namespace) -> list[Path]:
+    explicit_dirs = [Path(args.base_dir), Path(args.lco_dir), Path(args.baseline_dir), Path(args.projection_dir)]
+    return sorted({path.parent for path in explicit_dirs})
+
+
+def parse_method_dir(values: list[str]) -> dict[str, Path]:
+    parsed: dict[str, Path] = {}
+    for value in values:
+        if "=" not in value:
+            raise ValueError(f"--method-dir must be NAME=PATH, got {value!r}")
+        name, raw_path = value.split("=", 1)
+        parsed[sanitize_name(name)] = Path(raw_path)
+    return parsed
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--lco-dir", default="outputs/lco_emb/lco_text_lora")
     parser.add_argument("--base-dir", default="outputs/lco_emb/base")
     parser.add_argument("--baseline-dir", default="outputs/baseline/base")
     parser.add_argument("--projection-dir", default="outputs/projection_text_projection/linear_projection_text")
+    parser.add_argument("--output-root", action="append", default=[])
+    parser.add_argument("--method-dir", action="append", default=[], help="Additional method artifact directory as NAME=PATH.")
     parser.add_argument("--output", default="scoring/scores.json")
     args = parser.parse_args()
 
-    method_dirs = {
-        "qwen2_5_vl_base": Path(args.base_dir),
-        "lco_emb_text_lora": Path(args.lco_dir),
-    }
-    if Path(args.baseline_dir).exists():
-        method_dirs["standalone_base_baseline"] = Path(args.baseline_dir)
-    if Path(args.projection_dir).exists():
-        method_dirs["linear_projection_text"] = Path(args.projection_dir)
+    roots = [Path(path) for path in args.output_root] if args.output_root else default_roots(args)
+    method_dirs = discover_method_dirs(roots)
+    method_dirs.update(parse_method_dir(args.method_dir))
 
     experiments: dict[str, dict[str, dict[str, float]]] = {}
     for method_name, path in method_dirs.items():

@@ -9,17 +9,17 @@ cross-modal compatibility.
 
 ## Core Contribution
 
-The contribution area is language-centric adaptation of a generative decoder
-for embedding use. Improvements should operate on how the existing decoder is
-adapted, regularized, pooled, or trained for representation learning while
-keeping the multimodal backbone family intact.
+The contribution area is improving embeddings produced by a fixed multimodal
+generative model. Improvements should operate on representation extraction,
+training or calibration under the provided data budget, and compatibility with
+the existing multimodal input pathways.
 
 ## Approach Scope
 
-Scientists may modify adapter placement, pooling, contrastive sampling,
-optimization, normalization, and other representation-learning choices inside
-the same adaptation setting. The frozen multimodal input pathways should remain
-available so that cross-modal transfer remains part of the problem.
+Scientists may modify pooling, sampling, optimization, normalization, and other
+representation-learning choices inside the same fixed-model setting. The
+multimodal input pathways should remain available so that cross-modal transfer
+remains part of the problem.
 
 ## Out of Bounds
 

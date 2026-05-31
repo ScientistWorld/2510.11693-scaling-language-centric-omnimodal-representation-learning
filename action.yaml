@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Verifier audit passed: paper-method cross-check confirms LCO-EMB LoRA contrastive decoder refinement, and python validate.py --compare passes on the packaged core_claim_plus artifacts."
+notes: "Final verifier passed after method-agnostic doc cleanup, generic artifact-evaluator support, and reproduce.sh packaging; python validate.py --compare passes."

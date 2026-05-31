@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-05-31 11:55] - core_claim_plus
+- Completed final verifier audit without lowering the inherited milestone.
+- Removed method leakage from method-agnostic documentation, generalized the artifact evaluator interface, and made `scripts/reproduce.sh` a stable end-to-end entry point.
+- Re-ran `python validate.py --compare`; all scoring, structure, import-separation, train/test, and artifact-evaluation checks pass.
+
 ### [2026-05-31 11:50] - core_claim_plus
 - Re-audited the existing reproduction against the paper text and confirmed the implemented method is LCO-EMB's actual LoRA contrastive decoder refinement on all-NLI triplets with frozen non-decoder components.
 - Re-ran `python validate.py --compare`; scoring, import separation, train/test split evaluation, and artifact-based evaluation checks all pass.

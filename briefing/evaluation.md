@@ -8,8 +8,15 @@ Representation collapse is tracked with anisotropy: the mean pairwise cosine sim
 
 ## Baselines and Targets
 
-The primary baseline is the unadapted pretrained multimodal generative backbone used as an embedding model. Paper-reported comparison targets include MIEB-Lite and MIEB-Sub18 category averages from Tables 1 and 3.
+The primary baseline is the unmodified pretrained multimodal model used as an
+embedding system. Paper-reported comparison targets include MIEB-Lite and
+MIEB-Sub18 category averages from Tables 1 and 3.
 
 ## Evaluation Protocol
 
-For this reproduction, the method writes embedding artifacts for held-out all-NLI triplets and a COCO image-text subset. The evaluator reads only those artifacts and computes retrieval and anisotropy metrics. This scaled protocol tests the paper's central claim that lightweight language-centric adaptation improves similarity matching and representation geometry while keeping the same pretrained backbone.
+For this reproduction, each candidate system writes embedding artifacts for
+held-out all-NLI triplets and a COCO image-text subset. The evaluator reads
+only those artifacts and computes retrieval and anisotropy metrics. This
+scaled protocol tests whether a candidate improves similarity matching and
+representation geometry while preserving image-text transfer under the same
+model and data budget.
