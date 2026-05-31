@@ -10,6 +10,13 @@ all-NLI and COCO subsets.
 
 ## Issues Found
 
+- Minor: the reduced reference targets were intentionally gym-local rather than
+  paper-table numbers, but the scored experiments needed explicit notes so
+  future reviewers do not mistake them for edited-down published results.
+- Minor: the top-level artifact evaluator only emitted the subset of metrics
+  stored in `metrics.json` unless the richer embedding artifacts were rescored.
+  That weakened the connection between `reference.json` coefficients and the
+  reusable evaluator.
 - Minor: method-agnostic documentation leaked solution-specific wording in
   `briefing/problem.md`, `briefing/evaluation.md`, and
   `scoring/EXPERIMENTS.md`. The high-level scoring guidance files also used
@@ -22,6 +29,14 @@ all-NLI and COCO subsets.
 
 ## Fixes Applied
 
+- Added explicit `notes` fields to the reduced diagnostic experiments in
+  `scoring/reference.json`, while keeping the paper-reported headline numbers
+  under `_paper_reported_numbers`.
+- Extended `eval/score_artifacts.py` to compute the full scored retrieval and
+  embedding-collapse metrics directly from saved `.npz` artifacts when NumPy is
+  available in the packaged container. It falls back to the existing
+  `metrics.json` summaries on bare Python so `scripts/evaluate.sh` remains
+  runnable from a minimal login-node environment.
 - Rewrote the strict method-agnostic documents to describe only the problem,
   metrics, and experiment intent. The method-specific details remain in
   solution-side documentation.
@@ -35,6 +50,8 @@ all-NLI and COCO subsets.
 
 Validation completed:
 
+- `bash scripts/evaluate.sh` works standalone on the login node via the JSON
+  fallback path.
 - `python validate.py --compare` passes.
 - `scripts/download.sh` URLs were checked with `curl -L -I --max-time 15`;
   Qwen2.5-VL, all-NLI parquet files, and COCO archive URLs resolve with HTTP

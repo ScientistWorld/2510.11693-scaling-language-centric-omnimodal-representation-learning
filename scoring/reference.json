@@ -2,6 +2,7 @@
   "experiments": {
     "all_nli_text_retrieval": {
       "description": "Scaled diagnostic for the paper's all-NLI text-only LCO-EMB training setting. Numeric targets are reduced-run reference values for this gym; paper-reported MIEB benchmark numbers are retained under _paper_reported_numbers.",
+      "notes": "This experiment is a reduced artifact-scoring diagnostic, not a paper-reported table. Result values are reduced-run targets on the packaged all-NLI slice; headline paper values are preserved under _paper_reported_numbers.",
       "weight": 0.7,
       "primary_metric": "recall_at_1",
       "metrics": {
@@ -38,6 +39,7 @@
     },
     "coco_image_text_transfer": {
       "description": "Scaled diagnostic for retaining image-text transfer after text-side decoder adaptation.",
+      "notes": "This experiment is a reduced COCO validation-slice transfer diagnostic. Result values are reduced-run targets on 32 image-caption pairs rather than paper-reported MIEB values.",
       "weight": 0.3,
       "primary_metric": "recall_at_1",
       "metrics": {

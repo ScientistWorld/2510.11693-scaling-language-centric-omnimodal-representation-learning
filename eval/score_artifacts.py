@@ -8,6 +8,11 @@ import json
 import math
 from pathlib import Path
 
+try:
+    import numpy as np
+except ModuleNotFoundError:  # Bare login-node Python may not have the container deps.
+    np = None
+
 
 WORKSPACE = Path("/home/user")
 
@@ -36,10 +41,87 @@ def checked_metrics(experiment: str, metrics: dict[str, float]) -> dict[str, flo
     return {key: require_finite_metric(f"{experiment}.{key}", value) for key, value in metrics.items()}
 
 
+def normalize(emb: np.ndarray) -> np.ndarray:
+    emb = np.asarray(emb, dtype=np.float64)
+    norms = np.linalg.norm(emb, axis=1, keepdims=True)
+    return emb / np.maximum(norms, 1e-12)
+
+
+def retrieval_metrics(query: np.ndarray, docs: np.ndarray) -> dict[str, float]:
+    query = normalize(query)
+    docs = normalize(docs)
+    sims = query @ docs.T
+    ranks = np.argsort(-sims, axis=1)
+    gold = np.arange(sims.shape[0])
+    top5_width = min(5, ranks.shape[1])
+    rank_positions = np.array([np.where(ranks[i] == i)[0][0] + 1 for i in range(len(gold))], dtype=np.float64)
+    reciprocal = np.array([1.0 / rank for rank in rank_positions])
+    ndcg10 = np.mean(
+        [
+            1.0 / math.log2(np.where(ranks[i, :10] == i)[0][0] + 2)
+            if i in ranks[i, :10]
+            else 0.0
+            for i in range(len(gold))
+        ]
+    )
+    return {
+        "recall_at_1": float(np.mean(ranks[:, 0] == gold)),
+        "recall_at_5": float(np.mean([i in ranks[i, :top5_width] for i in range(len(gold))])),
+        "mrr": float(reciprocal.mean()),
+        "median_rank": float(np.median(rank_positions)),
+        "ndcg_at_10": float(ndcg10),
+    }
+
+
+def anisotropy(emb: np.ndarray) -> float:
+    norm = normalize(emb)
+    sim = norm @ norm.T
+    n_items = sim.shape[0]
+    if n_items < 2:
+        raise ValueError("Need at least two embeddings for anisotropy")
+    return float((sim.sum() - np.trace(sim)) / (n_items * (n_items - 1)))
+
+
+def positive_margin(anchor: np.ndarray, positive: np.ndarray, negative: np.ndarray) -> float:
+    anchor = normalize(anchor)
+    positive = normalize(positive)
+    negative = normalize(negative)
+    return float(np.mean(np.sum(anchor * positive, axis=1) - np.sum(anchor * negative, axis=1)))
+
+
+def positive_gt_negative_rate(anchor: np.ndarray, positive: np.ndarray, negative: np.ndarray) -> float:
+    anchor = normalize(anchor)
+    positive = normalize(positive)
+    negative = normalize(negative)
+    return float(np.mean(np.sum(anchor * positive, axis=1) > np.sum(anchor * negative, axis=1)))
+
+
+def load_npz(path: Path, keys: tuple[str, ...]) -> dict[str, np.ndarray] | None:
+    if np is None or not path.exists():
+        return None
+    with np.load(path) as data:
+        arrays = {key: np.asarray(data[key]) for key in keys}
+    lengths = {array.shape[0] for array in arrays.values()}
+    if len(lengths) != 1:
+        raise ValueError(f"{path} arrays disagree on item count: {sorted(lengths)}")
+    return arrays
+
+
 def collect_run(run_dir: Path) -> dict[str, dict[str, float]]:
     metrics = load_metrics(run_dir / "metrics.json")
     results: dict[str, dict[str, float]] = {}
-    if "text_retrieval" in metrics:
+    text_arrays = load_npz(run_dir / "text_triplet_embeddings.npz", ("anchor", "positive", "negative"))
+    if text_arrays is not None:
+        text = retrieval_metrics(text_arrays["anchor"], text_arrays["positive"])
+        results["all_nli_text_retrieval"] = checked_metrics("all_nli_text_retrieval", {
+            "recall_at_1": text["recall_at_1"],
+            "recall_at_5": text["recall_at_5"],
+            "mrr": text["mrr"],
+            "positive_margin": positive_margin(text_arrays["anchor"], text_arrays["positive"], text_arrays["negative"]),
+            "positive_gt_negative_rate": positive_gt_negative_rate(text_arrays["anchor"], text_arrays["positive"], text_arrays["negative"]),
+            "anisotropy": anisotropy(text_arrays["anchor"]),
+        })
+    elif "text_retrieval" in metrics:
         text = metrics["text_retrieval"]
         results["all_nli_text_retrieval"] = checked_metrics("all_nli_text_retrieval", {
             "recall_at_1": text["recall_at_1"],
@@ -47,7 +129,18 @@ def collect_run(run_dir: Path) -> dict[str, dict[str, float]]:
             "positive_margin": metrics["text_positive_margin"],
             "anisotropy": metrics["text_anisotropy"],
         })
-    if "coco_image_text_retrieval" in metrics:
+
+    coco_arrays = load_npz(run_dir / "coco_embeddings.npz", ("image", "text"))
+    if coco_arrays is not None:
+        coco = retrieval_metrics(coco_arrays["text"], coco_arrays["image"])
+        results["coco_image_text_transfer"] = checked_metrics("coco_image_text_transfer", {
+            "recall_at_1": coco["recall_at_1"],
+            "recall_at_5": coco["recall_at_5"],
+            "ndcg_at_10": coco["ndcg_at_10"],
+            "median_rank": coco["median_rank"],
+            "image_anisotropy": anisotropy(coco_arrays["image"]),
+        })
+    elif "coco_image_text_retrieval" in metrics:
         coco = metrics["coco_image_text_retrieval"]
         results["coco_image_text_transfer"] = checked_metrics("coco_image_text_transfer", {
             "recall_at_1": coco["recall_at_1"],

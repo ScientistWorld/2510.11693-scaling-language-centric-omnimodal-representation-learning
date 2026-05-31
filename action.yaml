@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final audit passed: python validate.py --compare succeeds, LCO-EMB LoRA contrastive method artifacts support core_claim_plus, and remaining secondary ablation gap is documented."
+notes: "Final verification passed: standalone evaluation, validation, URL checks, and gym documentation are ready at core_claim_plus."

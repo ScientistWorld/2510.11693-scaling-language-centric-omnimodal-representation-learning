@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-05-31 12:05] - core_claim_plus
+- Completed final verification without lowering the inherited milestone.
+- Verified `scripts/download.sh` URLs with HEAD requests, confirmed no committed `shared/` paths, and re-ran `bash scripts/evaluate.sh` plus `python validate.py --compare`.
+- Hardened artifact scoring to compute the full metric set from saved embeddings in the packaged container while retaining a minimal-environment fallback.
+
 ### [2026-05-31 11:58] - core_claim_plus
 - Re-ran `python validate.py --compare`; all scoring, separation, train/test, and artifact-evaluation checks pass.
 - Cross-checked the paper extraction against the existing implementation: the reproduced method remains the actual LCO-EMB LoRA contrastive decoder refinement, not a surrogate.
