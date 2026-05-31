@@ -1,0 +1,20 @@
+{
+  "experiments": {
+    "all_nli_text_retrieval": {
+      "results": {
+        "lco_emb_text_lora": {
+          "anisotropy": NaN,
+          "mrr": 0.042446461660852905,
+          "positive_margin": NaN,
+          "recall_at_1": 0.0078125
+        },
+        "qwen2_5_vl_base": {
+          "anisotropy": 0.7478222250938416,
+          "mrr": 0.4017729294590419,
+          "positive_margin": 0.017459910362958908,
+          "recall_at_1": 0.3359375
+        }
+      }
+    }
+  }
+}
