@@ -2,6 +2,7 @@
 
 ## What Works
 
+- Final audit on 2026-05-31 11:58 reran `python validate.py --compare`; all scoring, import-separation, train/test, and artifact-reading checks pass.
 - Verifier audit on 2026-05-31 11:50 confirmed the existing `core_claim_plus` state against the paper text and reran `python validate.py --compare` successfully.
 - Continuation audit on 2026-05-31 confirmed the inherited `core_claim_plus` state is trustworthy: the method code implements LCO-EMB's LoRA contrastive decoder adaptation, and the evaluator independently reads artifacts.
 - Implemented the paper's core LCO-EMB computation: LoRA adaptation of the generative decoder with contrastive anchor/positive/hard-negative training on all-NLI triplets.

@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-05-31 11:58] - core_claim_plus
+- Re-ran `python validate.py --compare`; all scoring, separation, train/test, and artifact-evaluation checks pass.
+- Cross-checked the paper extraction against the existing implementation: the reproduced method remains the actual LCO-EMB LoRA contrastive decoder refinement, not a surrogate.
+- No further GPU job is warranted for the finalized compact gym; the unreproduced secondary projection ablation gap is documented separately.
+
 ### [2026-05-31 11:55] - core_claim_plus
 - Completed final verifier audit without lowering the inherited milestone.
 - Removed method leakage from method-agnostic documentation, generalized the artifact evaluator interface, and made `scripts/reproduce.sh` a stable end-to-end entry point.

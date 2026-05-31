@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final verifier passed after method-agnostic doc cleanup, generic artifact-evaluator support, and reproduce.sh packaging; python validate.py --compare passes."
+notes: "Final audit passed: python validate.py --compare succeeds, LCO-EMB LoRA contrastive method artifacts support core_claim_plus, and remaining secondary ablation gap is documented."
