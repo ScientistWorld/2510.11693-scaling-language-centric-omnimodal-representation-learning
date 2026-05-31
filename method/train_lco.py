@@ -12,6 +12,7 @@ import argparse
 import json
 import math
 import random
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -182,15 +183,27 @@ def try_encode_images(model, processor, image_paths: list[str], batch_size: int)
     chunks = []
     for start in range(0, len(image_paths), batch_size):
         images = [Image.open(path).convert("RGB") for path in image_paths[start : start + batch_size]]
+        prompts = ["Describe the image."] * len(images)
+        if hasattr(processor, "apply_chat_template"):
+            prompts = [
+                processor.apply_chat_template(
+                    [{"role": "user", "content": [{"type": "image"}, {"type": "text", "text": "Describe the image."}]}],
+                    tokenize=False,
+                    add_generation_prompt=True,
+                )
+                for _ in images
+            ]
         try:
-            batch = processor(images=images, text=["Describe the image."] * len(images), return_tensors="pt", padding=True)
-        except Exception:
+            batch = processor(images=images, text=prompts, return_tensors="pt", padding=True)
+        except Exception as exc:
+            warnings.warn(f"Skipping image encoding because processor failed: {exc}")
             return None
         device = next(model.parameters()).device
         batch = {k: v.to(device) if hasattr(v, "to") else v for k, v in batch.items()}
         try:
             out = model(**batch, output_hidden_states=True, use_cache=False)
-        except Exception:
+        except Exception as exc:
+            warnings.warn(f"Skipping image encoding because model forward failed: {exc}")
             return None
         attention = batch.get("attention_mask")
         if attention is None:

@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: none
-notes: "Retry reduced all-NLI LoRA contrastive training with fp32 LoRA weights, lower LR, skipped non-finite updates, and stale-output cleanup; expect finite scores or a bounded numerical failure."
+milestone: method_runs
+notes: "Run a larger reduced LCO-EMB experiment: 2048 all-NLI train triplets, batch size 4, LR 1e-5, and fixed Qwen-VL image prompts to seek text retrieval improvement plus COCO constraint scores."

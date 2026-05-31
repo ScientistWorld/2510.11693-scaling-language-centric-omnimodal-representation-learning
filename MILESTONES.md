@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -20,5 +20,9 @@
 ### [2026-05-31 09:22] - none
 - Reviewed job `d8815e35-ece`: finite guards stopped training on non-finite accumulated gradients before writing adapted results.
 - Kept the milestone at `none` and prepared another retry with fp32 LoRA adapter weights, lower LR, skipped overflow updates, and stale-output cleanup.
+
+### [2026-05-31 09:40] - method_runs
+- Reviewed job `97e50f9f-4ca`: LCO-EMB LoRA contrastive training completed with finite loss, finite held-out all-NLI metrics, and `scoring/scores.json` written by the evaluator.
+- The adapted model did not yet beat the unadapted base, so `core_claim` is not claimed; next run expands the reduced experiment and fixes image-prompt handling for the COCO constraint target.
 
 ## Stop Justification
