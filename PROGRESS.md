@@ -27,11 +27,13 @@
 ## Remaining
 
 - The compact gym is complete through `core_claim_plus`.
-- Higher milestones would require packaging/running broader MIEB benchmark coverage and paper-scale two-epoch large-batch training.
+- The current iteration adds a projection-only training-strategy baseline to test one of the paper's secondary ablation claims under the same scaled all-NLI/COCO protocol.
+- Higher milestones beyond that would require packaging/running broader MIEB benchmark coverage and paper-scale two-epoch large-batch training.
 
 ## Issues
 
 - The full MIEB benchmark is not packaged in this workspace; the first reproduction uses held-out all-NLI retrieval plus COCO image-text transfer as a scaled core-claim check.
+- A prior audit found that `scripts/reproduce.sh` did not actually use the complete run orchestration; it now delegates to `scripts/run.sh`, which runs the proposed method and the optional projection-only ablation baseline before evaluating.
 - Prior `reference.json` entries used arbitrary placeholder thresholds for scaled diagnostics. This was corrected to reduced-run reference values on the same metric scale as `scores.json`, while the actual paper Table 3/Table 1 numbers are preserved separately in the same file for context.
 - The first two GPU runs exposed numerical instability at the paper's reported LR and then at LR 2e-5 under reduced effective batch size. Evaluation now rejects non-finite metrics instead of serializing invalid JSON values.
 - The first finite run did not include the COCO constraint score because Qwen-VL image prompts need an explicit image placeholder. The image path has been patched to use the processor chat template.

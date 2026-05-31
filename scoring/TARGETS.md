@@ -4,6 +4,8 @@
 
 Tests whether adapted language-centric embeddings retrieve the matching
 entailed sentence for held-out NLI anchors better than the unadapted backbone.
+The optional `linear_projection_text` baseline tests the paper's ablation claim
+that LoRA adaptation is stronger than adding only a shallow projection head.
 
 - **Metric**: `recall_at_1` (higher is better)
 - **Supporting metric**: `mrr` (higher is better)

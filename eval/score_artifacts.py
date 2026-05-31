@@ -52,6 +52,7 @@ def main() -> None:
     parser.add_argument("--lco-dir", default="outputs/lco_emb/lco_text_lora")
     parser.add_argument("--base-dir", default="outputs/lco_emb/base")
     parser.add_argument("--baseline-dir", default="outputs/baseline/base")
+    parser.add_argument("--projection-dir", default="outputs/projection_text_projection/linear_projection_text")
     parser.add_argument("--output", default="scoring/scores.json")
     args = parser.parse_args()
 
@@ -61,6 +62,8 @@ def main() -> None:
     }
     if Path(args.baseline_dir).exists():
         method_dirs["standalone_base_baseline"] = Path(args.baseline_dir)
+    if Path(args.projection_dir).exists():
+        method_dirs["linear_projection_text"] = Path(args.projection_dir)
 
     experiments: dict[str, dict[str, dict[str, float]]] = {}
     for method_name, path in method_dirs.items():
