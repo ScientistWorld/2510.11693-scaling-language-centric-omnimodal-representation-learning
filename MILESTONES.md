@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -24,5 +24,10 @@
 ### [2026-05-31 09:40] - method_runs
 - Reviewed job `97e50f9f-4ca`: LCO-EMB LoRA contrastive training completed with finite loss, finite held-out all-NLI metrics, and `scoring/scores.json` written by the evaluator.
 - The adapted model did not yet beat the unadapted base, so `core_claim` is not claimed; next run expands the reduced experiment and fixes image-prompt handling for the COCO constraint target.
+
+### [2026-05-31 10:05] - core_claim
+- Reviewed job `55990e91-8ae`: with 2048 all-NLI train triplets and batch size 4, LCO-EMB improved held-out text retrieval over the frozen base (recall@1 0.3125 vs 0.2930, MRR 0.3854 vs 0.3686).
+- The COCO image-text constraint is now scored and retained (recall@1 0.15625 for both base and adapted; NDCG@10 slightly higher after adaptation), so the minimum core claim is supported.
+- Prepared a larger 4096-triplet / 512-eval confirmation run to push beyond the minimum.
 
 ## Stop Justification

@@ -16,8 +16,8 @@ rm -f scoring/scores.json
 
 python method/train_lco.py \
   --output-dir "$OUTPUT_DIR" \
-  --limit-train "${LIMIT_TRAIN:-2048}" \
-  --eval-limit "${EVAL_LIMIT:-256}" \
+  --limit-train "${LIMIT_TRAIN:-4096}" \
+  --eval-limit "${EVAL_LIMIT:-512}" \
   --coco-limit "${COCO_LIMIT:-32}" \
   --batch-size "${BATCH_SIZE:-4}" \
   --grad-accum "${GRAD_ACCUM:-8}" \

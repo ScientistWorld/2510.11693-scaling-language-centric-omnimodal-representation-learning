@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: method_runs
-notes: "Run a larger reduced LCO-EMB experiment: 2048 all-NLI train triplets, batch size 4, LR 1e-5, and fixed Qwen-VL image prompts to seek text retrieval improvement plus COCO constraint scores."
+milestone: core_claim
+notes: "Run a larger confirmation experiment with the same LCO-EMB method: 4096 all-NLI train triplets, 512 held-out eval triplets, batch size 4, LR 1e-5, and COCO constraint scoring."
