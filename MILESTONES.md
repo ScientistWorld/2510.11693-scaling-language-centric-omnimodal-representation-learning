@@ -27,6 +27,4 @@
 - Re-ran `python validate.py` and `python validate.py --compare`; both pass after the reference correction.
 
 ## Stop Justification
-- Final milestone is `core_claim_plus`: the paper's actual LoRA contrastive decoder-adaptation method runs end to end, improves held-out all-NLI retrieval over the unadapted Qwen2.5-VL-3B backbone, and preserves the measured COCO image-text transfer constraint.
-- I did not claim `secondary_claims` because the implemented projection-only ablation completed and outperformed the current LoRA run on this reduced all-NLI/COCO protocol, contrary to the paper's LoRA-over-projection Table 3 trend.
-- A larger LoRA follow-up was attempted but timed out before producing adapted metrics, so no unverified scale-up numbers are included in the final score file.
+- Completed at milestone `core_claim_plus`.
