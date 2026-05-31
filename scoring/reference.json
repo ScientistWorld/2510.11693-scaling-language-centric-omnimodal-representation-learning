@@ -22,10 +22,10 @@
         },
         "linear_projection_text": {
           "type": "baseline",
-          "recall_at_1": 0.27,
-          "mrr": 0.33,
-          "positive_margin": 0.018,
-          "anisotropy": 0.75
+          "recall_at_1": 0.5,
+          "mrr": 0.5996007609028879,
+          "positive_margin": 0.08874530345201492,
+          "anisotropy": 0.4865749776363373
         },
         "lco_emb_text_lora": {
           "type": "proposed",
@@ -50,7 +50,7 @@
       "results": {
         "qwen2_5_vl_base": {
           "type": "baseline",
-          "recall_at_1": 0.15,
+          "recall_at_1": 0.29,
           "ndcg_at_10": 0.41,
           "image_anisotropy": 0.97
         },
@@ -62,7 +62,7 @@
         },
         "lco_emb_text_lora": {
           "type": "proposed",
-          "recall_at_1": 0.15,
+          "recall_at_1": 0.29,
           "ndcg_at_10": 0.46,
           "image_anisotropy": 0.97
         }

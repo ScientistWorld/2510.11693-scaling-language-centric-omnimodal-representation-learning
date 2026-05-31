@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Disjoint hash split over saved embeddings; 33 train scalar scores and 33 test scalar scores across 2 experiments and 3 methods; train/test values differ without collapse, no nulls, method keys match; caveat: linear projection ablation remains strongest on this reduced run."
+notes: "Disjoint hash split over saved embeddings; 33 train scalar scores and 33 test scalar scores across 2 experiments and 3 methods; validation --post-design passes after correcting stale reduced-run reference anchors; caveat: linear projection ablation remains strongest."
