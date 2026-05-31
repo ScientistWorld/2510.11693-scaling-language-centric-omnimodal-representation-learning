@@ -11,7 +11,7 @@ Check off items as you complete them. Order doesn't matter — work however make
 ## Scoring
 - [x] `scoring/reference.json` — scaled diagnostic targets plus paper-reported table context
 - [x] Workspace validated via `python validate.py --reference-only`
-- [x] `scoring/scores.json` — finite `core_claim_plus` numbers written by `scripts/evaluate.sh`
+- [x] `scoring/scores.json` — finite `core_claim_plus` numbers and projection ablation written by `scripts/evaluate.sh`
 - [x] `scoring/EXPERIMENTS.md` — high-level purpose of each experiment in `scores.json`
 - [x] `scoring/TARGETS.md` — primary, constraint, and ablation targets
 - [x] `scoring/CONSTRAINTS.md` — what a scientist must hold fixed

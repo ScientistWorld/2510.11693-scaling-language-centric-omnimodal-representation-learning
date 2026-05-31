@@ -23,12 +23,13 @@
 - Job `55990e91-8ae` supports the core claim. On 2048 train triplets and 256 held-out eval triplets, base recall@1/MRR were 0.2930/0.3686 and LCO-EMB recall@1/MRR were 0.3125/0.3854. COCO image-text recall@1 was unchanged at 0.15625 and NDCG@10 increased from 0.4096 to 0.4182, indicating the text-side adaptation did not break the multimodal transfer check.
 - Job `964f0760-3d9` confirms the core claim at a larger reduced setting. On 4096 train triplets and 512 held-out eval triplets, base recall@1/MRR/NDCG@10 were 0.2656/0.3231/0.3435, while LCO-EMB reached 0.3359/0.3954/0.4125. The COCO constraint was preserved: recall@1 stayed 0.15625 for both base and adapted models, and NDCG@10 improved from 0.4096 to 0.4635.
 - Job `a9d71af4-d61` completed the 4096-triplet LCO-EMB run again but failed immediately when launching the projection-only ablation because `baseline/projection_adapter.py` could not import `method.train_lco` when executed as a path script. The valid LCO artifacts from this job are retained for the follow-up projection-only run.
+- Job `fda2d32f-eac` successfully ran the projection-only ablation and regenerated `scoring/scores.json`. On the scaled all-NLI diagnostic, the projection baseline reached recall@1/MRR 0.4941/0.5996, above the current LCO-EMB run at 0.3359/0.3954; on the scaled COCO check, projection reached recall@1/NDCG@10 0.5938/0.8217. This does not support the paper's LoRA-over-projection secondary claim under the current reduced protocol, so the milestone remains `core_claim_plus`.
 - Paper reference context: Table 3 reports Qwen2.5-VL-3B base average 51.49 on MIEB-Sub18 and LCO-EMB text-only average 66.28.
 
 ## Remaining
 
 - The compact gym is complete through `core_claim_plus`.
-- The current iteration adds a projection-only training-strategy baseline to test one of the paper's secondary ablation claims under the same scaled all-NLI/COCO protocol.
+- The projection-only training-strategy baseline now runs and is scored, but it currently beats the LoRA run on this reduced all-NLI/COCO protocol. The next job tries a larger two-epoch LoRA candidate before deciding whether the secondary ablation claim can be reproduced here.
 - Higher milestones beyond that would require packaging/running broader MIEB benchmark coverage and paper-scale two-epoch large-batch training.
 
 ## Issues
@@ -37,6 +38,7 @@
 - A prior audit found that `scripts/reproduce.sh` did not actually use the complete run orchestration; it now delegates to `scripts/run.sh`, which runs the proposed method and the optional projection-only ablation baseline before evaluating.
 - `baseline/projection_adapter.py` now inserts the workspace root on `sys.path` before importing shared method utilities, fixing the projection ablation launch failure from job `a9d71af4-d61`.
 - `scripts/run.sh` now auto-detects existing complete LCO artifacts and reuses them unless `RUN_METHOD=1` is set. This keeps fresh-clone behavior complete while avoiding redundant GPU work when retrying a failed downstream ablation.
+- After the projection ablation added `linear_projection_text` to `scores.json`, `scoring/reference.json` needed matching entries for validation. It now includes reduced diagnostic targets for that baseline and the paper's Qwen2.5-VL-3B Table 3 linear-projection values for context.
 - Prior `reference.json` entries used arbitrary placeholder thresholds for scaled diagnostics. This was corrected to reduced-run reference values on the same metric scale as `scores.json`, while the actual paper Table 3/Table 1 numbers are preserved separately in the same file for context.
 - The first two GPU runs exposed numerical instability at the paper's reported LR and then at LR 2e-5 under reduced effective batch size. Evaluation now rejects non-finite metrics instead of serializing invalid JSON values.
 - The first finite run did not include the COCO constraint score because Qwen-VL image prompts need an explicit image placeholder. The image path has been patched to use the processor chat template.

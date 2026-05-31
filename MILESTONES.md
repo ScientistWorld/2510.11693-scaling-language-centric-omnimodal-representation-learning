@@ -12,3 +12,8 @@
 ### [2026-05-31 09:53] - core_claim_plus
 - Job `a9d71af4-d61` reran the LCO-EMB core experiment successfully, then failed before scoring the new projection-only ablation because the baseline path-script import could not resolve the workspace `method` package.
 - Patched the projection baseline import path and updated `scripts/run.sh` to reuse the completed LCO artifacts for the follow-up ablation run.
+
+### [2026-05-31 10:01] - core_claim_plus
+- Job `fda2d32f-eac` successfully ran the projection-only ablation and produced finite scores for `linear_projection_text`.
+- The reduced ablation does not support the paper's LoRA-over-projection secondary claim yet: projection recall@1 is 0.494140625 versus 0.3359375 for the current LoRA run, so the milestone remains `core_claim_plus`.
+- Added matching projection entries to `scoring/reference.json` and configured the next run to train a larger two-epoch LoRA candidate under `outputs/lco_emb_scaleup`.
