@@ -11,10 +11,8 @@ from __future__ import annotations
 import argparse
 import json
 import math
-import os
 import random
 from pathlib import Path
-from typing import Iterable
 
 import numpy as np
 import pandas as pd
@@ -125,7 +123,8 @@ def text_embeddings(model, tokenizer, texts: list[str], max_length: int) -> torc
         max_length=max_length,
         return_tensors="pt",
     )
-    batch = {k: v.to(model.device) for k, v in batch.items()}
+    device = next(model.parameters()).device
+    batch = {k: v.to(device) for k, v in batch.items()}
     out = model(**batch, output_hidden_states=True, use_cache=False)
     hidden = out.hidden_states[-1]
     emb = last_token_pool(hidden, batch["attention_mask"])
@@ -166,14 +165,15 @@ def try_encode_images(model, processor, image_paths: list[str], batch_size: int)
             batch = processor(images=images, text=["Describe the image."] * len(images), return_tensors="pt", padding=True)
         except Exception:
             return None
-        batch = {k: v.to(model.device) if hasattr(v, "to") else v for k, v in batch.items()}
+        device = next(model.parameters()).device
+        batch = {k: v.to(device) if hasattr(v, "to") else v for k, v in batch.items()}
         try:
             out = model(**batch, output_hidden_states=True, use_cache=False)
         except Exception:
             return None
         attention = batch.get("attention_mask")
         if attention is None:
-            attention = torch.ones(out.hidden_states[-1].shape[:2], dtype=torch.long, device=model.device)
+            attention = torch.ones(out.hidden_states[-1].shape[:2], dtype=torch.long, device=device)
         emb = F.normalize(last_token_pool(out.hidden_states[-1], attention).float(), dim=-1)
         chunks.append(emb.cpu().numpy())
     return np.concatenate(chunks, axis=0) if chunks else None
@@ -294,6 +294,7 @@ def main() -> None:
     optimizer.zero_grad(set_to_none=True)
     losses = []
     step = 0
+    pending_microbatches = 0
     for _epoch in range(args.epochs):
         for idx, batch in enumerate(tqdm(loader, desc="lco-emb contrastive training")):
             anchor = text_embeddings(model, tokenizer, batch["anchor"], args.max_length)
@@ -302,22 +303,25 @@ def main() -> None:
             loss = info_nce_triplet(anchor, positive, negative, args.temperature) / args.grad_accum
             loss.backward()
             losses.append(float(loss.detach().cpu()) * args.grad_accum)
+            pending_microbatches += 1
             if (idx + 1) % args.grad_accum == 0:
                 optimizer.step()
                 scheduler.step()
                 optimizer.zero_grad(set_to_none=True)
                 step += 1
+                pending_microbatches = 0
 
-    if step == 0:
+    if pending_microbatches > 0:
         optimizer.step()
         scheduler.step()
         optimizer.zero_grad(set_to_none=True)
+        step += 1
 
     adapter_dir = out_dir / "adapter"
     model.save_pretrained(adapter_dir)
     tokenizer.save_pretrained(adapter_dir)
     (out_dir / "train_summary.json").write_text(
-        json.dumps({"loss_last": losses[-1], "loss_mean": float(np.mean(losses)), "updates": max(step, 1), "args": vars(args)}, indent=2)
+        json.dumps({"loss_last": losses[-1], "loss_mean": float(np.mean(losses)), "updates": step, "args": vars(args)}, indent=2)
     )
     save_eval_artifacts(args, model, tokenizer, processor, "lco_text_lora", out_dir)
 

@@ -6,10 +6,11 @@
 - Implemented artifact-based scoring in `eval/` that reads saved embedding metrics from `outputs/`.
 - Downloaded Qwen2.5-VL-3B-Instruct weights and all-NLI triplet parquet files into `data/downloads/`.
 - Linked COCO 2017 validation data from the local shared cache for this run; `scripts/download.sh` contains portable COCO fetches for fresh clones.
+- Audited the implementation on continuation and fixed fragile PEFT device handling plus the accumulated-gradient tail step in the training loop.
 
 ## Results
 
-- No reproduced results yet. The first GPU smoke test is being submitted to validate container setup, model loading, training, and scoring.
+- No reproduced results yet. A smaller GPU smoke test is being submitted to validate container setup, model loading, training, and scoring.
 - Paper reference context: Table 3 reports Qwen2.5-VL-3B base average 51.49 on MIEB-Sub18 and LCO-EMB text-only average 66.28.
 
 ## Remaining
@@ -21,6 +22,7 @@
 ## Issues
 
 - The full MIEB benchmark is not packaged in this workspace; the first reproduction uses held-out all-NLI retrieval plus COCO image-text transfer as a scaled core-claim check.
+- Prior `reference.json` entries used zero placeholders for scaled diagnostics. This was corrected to explicit reduced-run diagnostic targets, while the actual paper Table 3/Table 1 numbers are preserved separately in the same file for context.
 
 ## Deviations from Paper
 

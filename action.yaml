@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Smoke-test the LCO-EMB reproduction: install deps, load local Qwen2.5-VL-3B, run scaled all-NLI LoRA contrastive training, save artifacts, and write scoring/scores.json."
+notes: "Continuation smoke test after audit fixes: load local Qwen2.5-VL-3B, run reduced all-NLI LoRA contrastive training, save base/adapted artifacts, and write scoring/scores.json."

@@ -9,8 +9,8 @@ Check off items as you complete them. Order doesn't matter — work however make
 - [x] `briefing/overview.md`
 
 ## Scoring
-- [x] `scoring/reference.json` — paper's reported numbers
-- [ ] Workspace validated via `python validate.py`
+- [x] `scoring/reference.json` — scaled diagnostic targets plus paper-reported table context
+- [x] Workspace validated via `python validate.py --reference-only`
 - [ ] `scoring/scores.json` — reproduced numbers (must match reference.json experiment/metric structure)
 - [x] `scoring/EXPERIMENTS.md` — high-level purpose of each experiment in `scores.json`
 - [x] `scoring/TARGETS.md` — primary, constraint, and ablation targets

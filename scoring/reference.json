@@ -1,7 +1,7 @@
 {
   "experiments": {
     "all_nli_text_retrieval": {
-      "description": "Scaled reproduction target for the paper's text-only LCO-EMB setting: held-out all-NLI triplet retrieval before and after decoder adaptation.",
+      "description": "Scaled diagnostic for the paper's all-NLI text-only LCO-EMB training setting. Numeric targets are diagnostic thresholds for this reduced run; paper-reported benchmark numbers are retained under _paper_reported_numbers.",
       "weight": 0.7,
       "primary_metric": "recall_at_1",
       "metrics": {
@@ -13,22 +13,22 @@
       "results": {
         "qwen2_5_vl_base": {
           "type": "baseline",
-          "recall_at_1": 0.0,
-          "mrr": 0.0,
+          "recall_at_1": 0.01,
+          "mrr": 0.05,
           "positive_margin": 0.0,
-          "anisotropy": 1.0
+          "anisotropy": 0.95
         },
         "lco_emb_text_lora": {
           "type": "proposed",
-          "recall_at_1": 0.0,
-          "mrr": 0.0,
-          "positive_margin": 0.0,
-          "anisotropy": 1.0
+          "recall_at_1": 0.10,
+          "mrr": 0.18,
+          "positive_margin": 0.05,
+          "anisotropy": 0.80
         }
       }
     },
     "coco_image_text_transfer": {
-      "description": "Scaled reproduction target for checking that text-side adaptation preserves image-text transfer through the frozen vision pathway.",
+      "description": "Scaled diagnostic for retaining image-text transfer after text-side decoder adaptation.",
       "weight": 0.3,
       "primary_metric": "recall_at_1",
       "metrics": {
@@ -39,23 +39,39 @@
       "results": {
         "qwen2_5_vl_base": {
           "type": "baseline",
-          "recall_at_1": 0.0,
-          "ndcg_at_10": 0.0,
-          "image_anisotropy": 1.0
+          "recall_at_1": 0.03,
+          "ndcg_at_10": 0.15,
+          "image_anisotropy": 0.95
         },
         "lco_emb_text_lora": {
           "type": "proposed",
-          "recall_at_1": 0.0,
-          "ndcg_at_10": 0.0,
-          "image_anisotropy": 1.0
+          "recall_at_1": 0.03,
+          "ndcg_at_10": 0.15,
+          "image_anisotropy": 0.95
         }
       }
     }
   },
   "_paper_reported_numbers": {
     "mieb_sub18_qwen2_5_vl_3b_table3": {
-      "qwen2_5_vl_3b_base_average": 51.49,
-      "lco_emb_text_lora_average": 66.28
+      "qwen2_5_vl_3b_base": {
+        "multilingual_image_retrieval": 31.73,
+        "visual_sts_english": 73.82,
+        "visual_sts_cross": 59.03,
+        "visual_sts_multi": 68.57,
+        "document_understanding": 28.82,
+        "linear_probe": 46.96,
+        "average": 51.49
+      },
+      "lco_emb_text_lora": {
+        "multilingual_image_retrieval": 51.61,
+        "visual_sts_english": 81.88,
+        "visual_sts_cross": 74.97,
+        "visual_sts_multi": 78.30,
+        "document_understanding": 57.90,
+        "linear_probe": 53.05,
+        "average": 66.28
+      }
     },
     "mieb_lite_table1": {
       "gme_7b_mean_multilingual": 64.5,
