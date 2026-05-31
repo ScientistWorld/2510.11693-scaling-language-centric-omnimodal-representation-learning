@@ -3,16 +3,30 @@
     "all_nli_text_retrieval": {
       "results": {
         "lco_emb_text_lora": {
-          "anisotropy": 0.7483721375465393,
-          "mrr": 0.39498255161516355,
-          "positive_margin": 0.017398269847035408,
-          "recall_at_1": 0.328125
+          "anisotropy": 0.7640164494514465,
+          "mrr": 0.38536231253167363,
+          "positive_margin": 0.013536311686038971,
+          "recall_at_1": 0.3125
         },
         "qwen2_5_vl_base": {
-          "anisotropy": 0.7478222250938416,
-          "mrr": 0.4017729294590419,
-          "positive_margin": 0.017459910362958908,
-          "recall_at_1": 0.3359375
+          "anisotropy": 0.7598016262054443,
+          "mrr": 0.3686323343222735,
+          "positive_margin": 0.014430094510316849,
+          "recall_at_1": 0.29296875
+        }
+      }
+    },
+    "coco_image_text_transfer": {
+      "results": {
+        "lco_emb_text_lora": {
+          "image_anisotropy": 0.9709022045135498,
+          "ndcg_at_10": 0.41816408825363427,
+          "recall_at_1": 0.15625
+        },
+        "qwen2_5_vl_base": {
+          "image_anisotropy": 0.9709308743476868,
+          "ndcg_at_10": 0.4096361626212511,
+          "recall_at_1": 0.15625
         }
       }
     }
