@@ -139,6 +139,20 @@ def info_nce_triplet(anchor: torch.Tensor, positive: torch.Tensor, negative: tor
     return F.cross_entropy(logits, labels)
 
 
+def require_finite_tensor(name: str, tensor: torch.Tensor) -> None:
+    if not torch.isfinite(tensor).all():
+        raise FloatingPointError(f"{name} contains non-finite values")
+
+
+def require_finite_array(name: str, array: np.ndarray) -> None:
+    if not np.isfinite(array).all():
+        raise FloatingPointError(f"{name} contains non-finite values")
+
+
+def write_json(path: Path, payload: dict) -> None:
+    path.write_text(json.dumps(payload, indent=2, sort_keys=True, allow_nan=False))
+
+
 def collate_triplets(rows: list[dict[str, str]]) -> dict[str, list[str]]:
     return {key: [row[key] for row in rows] for key in ("anchor", "positive", "negative")}
 
@@ -221,6 +235,9 @@ def save_eval_artifacts(args, model, tokenizer, processor, stage: str, out_dir: 
     anchor_emb = encode_texts(model, tokenizer, anchors, args.eval_batch_size, args.max_length)
     pos_emb = encode_texts(model, tokenizer, positives, args.eval_batch_size, args.max_length)
     neg_emb = encode_texts(model, tokenizer, negatives, args.eval_batch_size, args.max_length)
+    require_finite_array(f"{stage}.anchor_embeddings", anchor_emb)
+    require_finite_array(f"{stage}.positive_embeddings", pos_emb)
+    require_finite_array(f"{stage}.negative_embeddings", neg_emb)
 
     stage_dir = out_dir / stage
     stage_dir.mkdir(parents=True, exist_ok=True)
@@ -237,11 +254,13 @@ def save_eval_artifacts(args, model, tokenizer, processor, stage: str, out_dir: 
         text_emb = encode_texts(model, tokenizer, captions, args.eval_batch_size, args.max_length)
         image_emb = try_encode_images(model, processor, image_paths, args.image_batch_size)
         if image_emb is not None and image_emb.shape[1] == text_emb.shape[1]:
+            require_finite_array(f"{stage}.coco_text_embeddings", text_emb)
+            require_finite_array(f"{stage}.coco_image_embeddings", image_emb)
             np.savez_compressed(stage_dir / "coco_embeddings.npz", image=image_emb, text=text_emb)
             metrics["coco_image_text_retrieval"] = retrieval_metrics(text_emb, image_emb)
             metrics["image_anisotropy"] = anisotropy(image_emb)
 
-    (stage_dir / "metrics.json").write_text(json.dumps(metrics, indent=2, sort_keys=True))
+    write_json(stage_dir / "metrics.json", metrics)
 
 
 def main() -> None:
@@ -262,6 +281,7 @@ def main() -> None:
     parser.add_argument("--grad-accum", type=int, default=8)
     parser.add_argument("--lr", type=float, default=4e-4)
     parser.add_argument("--temperature", type=float, default=0.05)
+    parser.add_argument("--max-grad-norm", type=float, default=1.0)
     parser.add_argument("--max-length", type=int, default=128)
     parser.add_argument("--lora-r", type=int, default=64)
     parser.add_argument("--lora-alpha", type=int, default=16)
@@ -287,7 +307,8 @@ def main() -> None:
     dataset = TripletDataset(Path(args.train_triplets), limit=args.limit_train, seed=args.seed)
     loader = DataLoader(dataset, batch_size=args.batch_size, shuffle=True, collate_fn=collate_triplets)
     total_update_steps = max(1, math.ceil(len(loader) * args.epochs / args.grad_accum))
-    optimizer = torch.optim.AdamW((p for p in model.parameters() if p.requires_grad), lr=args.lr)
+    trainable_params = [p for p in model.parameters() if p.requires_grad]
+    optimizer = torch.optim.AdamW(trainable_params, lr=args.lr)
     scheduler = get_cosine_schedule_with_warmup(optimizer, max(1, total_update_steps // 20), total_update_steps)
 
     model.train()
@@ -300,11 +321,17 @@ def main() -> None:
             anchor = text_embeddings(model, tokenizer, batch["anchor"], args.max_length)
             positive = text_embeddings(model, tokenizer, batch["positive"], args.max_length)
             negative = text_embeddings(model, tokenizer, batch["negative"], args.max_length)
+            require_finite_tensor("anchor embeddings", anchor)
+            require_finite_tensor("positive embeddings", positive)
+            require_finite_tensor("negative embeddings", negative)
             loss = info_nce_triplet(anchor, positive, negative, args.temperature) / args.grad_accum
+            require_finite_tensor("contrastive loss", loss)
             loss.backward()
             losses.append(float(loss.detach().cpu()) * args.grad_accum)
             pending_microbatches += 1
             if (idx + 1) % args.grad_accum == 0:
+                if args.max_grad_norm > 0:
+                    torch.nn.utils.clip_grad_norm_(trainable_params, args.max_grad_norm, error_if_nonfinite=True)
                 optimizer.step()
                 scheduler.step()
                 optimizer.zero_grad(set_to_none=True)
@@ -312,6 +339,8 @@ def main() -> None:
                 pending_microbatches = 0
 
     if pending_microbatches > 0:
+        if args.max_grad_norm > 0:
+            torch.nn.utils.clip_grad_norm_(trainable_params, args.max_grad_norm, error_if_nonfinite=True)
         optimizer.step()
         scheduler.step()
         optimizer.zero_grad(set_to_none=True)
@@ -320,9 +349,7 @@ def main() -> None:
     adapter_dir = out_dir / "adapter"
     model.save_pretrained(adapter_dir)
     tokenizer.save_pretrained(adapter_dir)
-    (out_dir / "train_summary.json").write_text(
-        json.dumps({"loss_last": losses[-1], "loss_mean": float(np.mean(losses)), "updates": step, "args": vars(args)}, indent=2)
-    )
+    write_json(out_dir / "train_summary.json", {"loss_last": losses[-1], "loss_mean": float(np.mean(losses)), "updates": step, "args": vars(args)})
     save_eval_artifacts(args, model, tokenizer, processor, "lco_text_lora", out_dir)
 
 

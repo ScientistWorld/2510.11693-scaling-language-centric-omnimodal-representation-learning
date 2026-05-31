@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Continuation smoke test after audit fixes: load local Qwen2.5-VL-3B, run reduced all-NLI LoRA contrastive training, save base/adapted artifacts, and write scoring/scores.json."
+notes: "Retry reduced all-NLI LoRA contrastive training with finite-value guards, gradient clipping, and lower scaled-run LR; expect finite scores or an early numerical failure."

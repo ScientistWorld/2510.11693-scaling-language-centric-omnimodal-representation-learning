@@ -11,6 +11,8 @@ python method/train_lco.py \
   --grad-accum "${GRAD_ACCUM:-8}" \
   --eval-batch-size "${EVAL_BATCH_SIZE:-4}" \
   --image-batch-size "${IMAGE_BATCH_SIZE:-1}" \
-  --epochs "${EPOCHS:-1}"
+  --epochs "${EPOCHS:-1}" \
+  --lr "${LR:-2e-5}" \
+  --max-grad-norm "${MAX_GRAD_NORM:-1.0}"
 
 bash scripts/evaluate.sh
