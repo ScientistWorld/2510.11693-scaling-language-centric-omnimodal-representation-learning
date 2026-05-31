@@ -5,4 +5,4 @@ action: done
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Validated completed reduced-scale LCO-EMB reproduction: LoRA contrastive decoder adaptation improves held-out all-NLI retrieval over the base and preserves the COCO image-text transfer constraint. python validate.py --compare passes."
+notes: "Continuation audit restored core_claim_plus. The method is the actual LCO-EMB LoRA contrastive decoder adaptation, scripts/evaluate.sh regenerates artifact-derived scores, and python validate.py --compare passes."

@@ -2,6 +2,7 @@
 
 ## What Works
 
+- Continuation audit on 2026-05-31 confirmed the inherited `core_claim_plus` state is trustworthy: the method code implements LCO-EMB's LoRA contrastive decoder adaptation, and the evaluator independently reads artifacts.
 - Implemented the paper's core LCO-EMB computation: LoRA adaptation of the generative decoder with contrastive anchor/positive/hard-negative training on all-NLI triplets.
 - Implemented artifact-based scoring in `eval/` that reads saved embedding metrics from `outputs/`.
 - Downloaded Qwen2.5-VL-3B-Instruct weights and all-NLI triplet parquet files into `data/downloads/`.
@@ -13,6 +14,7 @@
 
 ## Results
 
+- Continuation audit reran `bash scripts/evaluate.sh` and `python validate.py --compare`; both passed and regenerated the same finite artifact-derived scores.
 - Job `51dc5bcf-986` validated that the container, model loading, LoRA attachment, all-NLI triplet loop, artifact writing, and evaluator invocation execute on a GPU node.
 - The same job did not produce a usable reproduction: with the paper learning rate on the much smaller effective batch, the adapted run produced NaN loss/embedding metrics and collapsed below the unadapted baseline. Those scores are invalid and are not claimed as a milestone.
 - Job `d8815e35-ece` failed usefully: finite guards caught non-finite accumulated gradients before an optimizer step, so no corrupted adapted scores were written.
