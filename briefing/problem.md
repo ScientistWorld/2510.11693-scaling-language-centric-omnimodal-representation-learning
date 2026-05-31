@@ -1,17 +1,13 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+How can a multimodal generative model be converted into a strong general-purpose embedding model for text, image-text, and other multimodal retrieval-style tasks while preserving its pretrained multimodal knowledge?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Multimodal embeddings are used for retrieval, classification by similarity, visual document search, and semantic comparison. Existing contrastive systems often require very large paired multimodal datasets, but many important tasks need deeper multimodal and multilingual understanding than standard CLIP-style training provides.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system should produce embeddings that rank semantically matched items ahead of mismatched items, work across modality boundaries, and avoid collapsing representations into an anisotropic space. Improvements should be measured against the unadapted backbone and standard embedding baselines under fixed model and data budgets.

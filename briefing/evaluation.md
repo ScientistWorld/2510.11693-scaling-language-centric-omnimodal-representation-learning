@@ -1,15 +1,15 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+Retrieval tasks are measured with Recall@1, MRR, and nDCG@10 depending on the task format. Semantic-similarity tasks use correlation between embedding similarity and human similarity labels. Linear probing and zero-shot classification use accuracy, document retrieval uses nDCG@5, and clustering uses NMI.
+
+Representation collapse is tracked with anisotropy: the mean pairwise cosine similarity among embeddings from random examples. Lower anisotropy indicates a more dispersed representation space and is an important constraint metric because a useful embedding model should improve retrieval without merely collapsing all inputs together.
 
 ## Baselines and Targets
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+The primary baseline is the unadapted pretrained multimodal generative backbone used as an embedding model. Paper-reported comparison targets include MIEB-Lite and MIEB-Sub18 category averages from Tables 1 and 3.
 
 ## Evaluation Protocol
 
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+For this reproduction, the method writes embedding artifacts for held-out all-NLI triplets and a COCO image-text subset. The evaluator reads only those artifacts and computes retrieval and anisotropy metrics. This scaled protocol tests the paper's central claim that lightweight language-centric adaptation improves similarity matching and representation geometry while keeping the same pretrained backbone.

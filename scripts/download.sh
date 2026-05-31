@@ -9,22 +9,46 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: TODO GB
-# Estimated disk usage after extraction: TODO GB
+# Estimated total download size: ~8.7 GB
+# Estimated disk usage after extraction: ~9.8 GB
 #
-# During reproduction, prefer downloading to shared directories
-# (shared/datasets/, shared/models/) so other papers can reuse them.
-# You do not need to run this script during reproduction — it exists
-# for future portability. Write it to download to workspace-local
-# paths (data/, checkpoints/) instead of the shared directories
-# so a future user with just the workspace can run this script and get everything they need.
+# This script writes only to workspace-local paths so a future user with just
+# this repository can recreate the required assets.
 
-set -e
+set -euo pipefail
 
-cd "$(dirname "$0")"
+cd /home/user
 
-# TODO: implement downloads
-# Examples:
-#   wget -nc https://example.com/dataset.tar.gz -P data/
-#   python -c "from huggingface_hub import snapshot_download; snapshot_download('model/name', local_dir='checkpoints/')"
-#   huggingface-cli download Qwen/Qwen3-1.7B --local-dir /checkpoints/Qwen3-1.7B
+mkdir -p data/downloads/all-nli/triplet data/downloads/qwen2.5-vl-3b-instruct data/downloads/coco
+
+download_file() {
+  local url="$1"
+  local out="$2"
+  if [ ! -e "$out" ]; then
+    mkdir -p "$(dirname "$out")"
+    wget -c "$url" -O "$out"
+  fi
+}
+
+HF_QWEN="https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct/resolve/main"
+for file in \
+  config.json generation_config.json preprocessor_config.json tokenizer_config.json tokenizer.json \
+  vocab.json merges.txt chat_template.json model.safetensors.index.json LICENSE README.md \
+  model-00001-of-00002.safetensors model-00002-of-00002.safetensors; do
+  download_file "$HF_QWEN/$file" "data/downloads/qwen2.5-vl-3b-instruct/$file"
+done
+
+HF_NLI="https://huggingface.co/datasets/sentence-transformers/all-nli/resolve/main/triplet"
+for split in train dev test; do
+  download_file "$HF_NLI/${split}-00000-of-00001.parquet" "data/downloads/all-nli/triplet/${split}-00000-of-00001.parquet"
+done
+
+if [ ! -d data/downloads/coco/val2017 ]; then
+  download_file "http://images.cocodataset.org/zips/val2017.zip" "data/downloads/coco/val2017.zip"
+  unzip -q data/downloads/coco/val2017.zip -d data/downloads/coco
+fi
+
+if [ ! -d data/downloads/coco/annotations ]; then
+  download_file "http://images.cocodataset.org/annotations/annotations_trainval2017.zip" "data/downloads/coco/annotations_trainval2017.zip"
+  unzip -q data/downloads/coco/annotations_trainval2017.zip -d data/downloads/coco
+fi

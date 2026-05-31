@@ -16,4 +16,20 @@
 
 set -e
 
-# uv pip install --system <packages>
+if ! command -v uv >/dev/null 2>&1; then
+  python -m pip install --break-system-packages uv
+fi
+
+uv pip install --system \
+  "torch>=2.3" \
+  "torchvision>=0.18" \
+  "transformers>=4.51.0" \
+  "accelerate>=0.33.0" \
+  "peft>=0.12.0" \
+  "datasets>=2.20.0" \
+  "pandas>=2.2.0" \
+  "pyarrow>=16.0.0" \
+  "pillow>=10.0.0" \
+  "tqdm>=4.66.0" \
+  "numpy>=1.26.0" \
+  "qwen-vl-utils>=0.0.8"

@@ -1,20 +1,16 @@
 #!/bin/bash
-# Example job script submitted via the end-of-turn YAML block.
-#
-# This runs inside the compute container with:
-#   - Your workspace mounted at /home/user
-#   - GPU(s) available
-#   - No internet access
-#
-# Make sure all data, code, and dependencies are already in the
-# workspace or baked into the container before submitting.
-
-set -e
+set -euo pipefail
 
 cd /home/user
 
-# Example: train a model
-python method/train.py --epochs 10 --lr 0.001
+python method/train_lco.py \
+  --limit-train "${LIMIT_TRAIN:-2048}" \
+  --eval-limit "${EVAL_LIMIT:-256}" \
+  --coco-limit "${COCO_LIMIT:-64}" \
+  --batch-size "${BATCH_SIZE:-4}" \
+  --grad-accum "${GRAD_ACCUM:-8}" \
+  --eval-batch-size "${EVAL_BATCH_SIZE:-8}" \
+  --image-batch-size "${IMAGE_BATCH_SIZE:-1}" \
+  --epochs "${EPOCHS:-1}"
 
-# Example: evaluate
-bash scripts/evaluate.sh checkpoints/best.pt
+bash scripts/evaluate.sh
