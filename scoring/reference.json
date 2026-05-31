@@ -5,10 +5,12 @@
       "weight": 0.7,
       "primary_metric": "recall_at_1",
       "metrics": {
-        "recall_at_1": {"higher_is_better": true, "coefficient": 1.0},
-        "mrr": {"higher_is_better": true, "coefficient": 0.6},
-        "positive_margin": {"higher_is_better": true, "coefficient": 0.4},
-        "anisotropy": {"higher_is_better": false, "coefficient": -0.3}
+        "recall_at_1": {"higher_is_better": true, "coefficient": 1.0, "description": "Primary retrieval metric: fraction of anchors whose matching positive is ranked first."},
+        "recall_at_5": {"higher_is_better": true, "coefficient": 0.35, "description": "Rank-window metric that catches methods that improve only exact top-1 matches but not near-top retrieval quality."},
+        "mrr": {"higher_is_better": true, "coefficient": 0.6, "description": "Mean reciprocal rank rewards consistent placement of the matching positive across the whole slice."},
+        "positive_margin": {"higher_is_better": true, "coefficient": 0.4, "description": "Average cosine-similarity gap between each anchor's positive and hard negative sentence."},
+        "positive_gt_negative_rate": {"higher_is_better": true, "coefficient": 0.3, "description": "Fraction of triplets where the positive sentence is closer to the anchor than the provided hard negative."},
+        "anisotropy": {"higher_is_better": false, "coefficient": -0.3, "description": "Constraint metric penalizing collapsed embedding spaces with high average pairwise similarity."}
       },
       "results": {
         "qwen2_5_vl_base": {
@@ -39,9 +41,11 @@
       "weight": 0.3,
       "primary_metric": "recall_at_1",
       "metrics": {
-        "recall_at_1": {"higher_is_better": true, "coefficient": 1.0},
-        "ndcg_at_10": {"higher_is_better": true, "coefficient": 0.5},
-        "image_anisotropy": {"higher_is_better": false, "coefficient": -0.3}
+        "recall_at_1": {"higher_is_better": true, "coefficient": 1.0, "description": "Primary transfer metric: fraction of captions whose matching image is ranked first."},
+        "recall_at_5": {"higher_is_better": true, "coefficient": 0.35, "description": "Near-top transfer metric that checks whether matching images remain recoverable beyond exact top-1."},
+        "ndcg_at_10": {"higher_is_better": true, "coefficient": 0.5, "description": "Rank-sensitive image-text retrieval score over the top ten retrieved images."},
+        "median_rank": {"higher_is_better": false, "coefficient": -0.2, "description": "Constraint on broad retrieval quality: lower median rank means the true image is not merely occasionally retrieved."},
+        "image_anisotropy": {"higher_is_better": false, "coefficient": -0.3, "description": "Constraint metric penalizing collapsed image embeddings after text-side adaptation."}
       },
       "results": {
         "qwen2_5_vl_base": {

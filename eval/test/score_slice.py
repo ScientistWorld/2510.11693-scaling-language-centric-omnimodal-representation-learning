@@ -66,6 +66,9 @@ def retrieval_metrics(query: np.ndarray, docs: np.ndarray) -> dict[str, float]:
     ranks = np.argsort(-sims, axis=1)
     gold = np.arange(sims.shape[0])
     top1 = np.mean(ranks[:, 0] == gold)
+    top5_width = min(5, ranks.shape[1])
+    top5 = np.mean([i in ranks[i, :top5_width] for i in range(len(gold))])
+    rank_positions = np.array([np.where(ranks[i] == i)[0][0] + 1 for i in range(len(gold))], dtype=np.float64)
     reciprocal = np.array([1.0 / (np.where(ranks[i] == i)[0][0] + 1) for i in range(len(gold))])
     ndcg10 = np.mean(
         [
@@ -77,7 +80,9 @@ def retrieval_metrics(query: np.ndarray, docs: np.ndarray) -> dict[str, float]:
     )
     return {
         "recall_at_1": finite_float("recall_at_1", top1),
+        "recall_at_5": finite_float("recall_at_5", top5),
         "mrr": finite_float("mrr", reciprocal.mean()),
+        "median_rank": finite_float("median_rank", np.median(rank_positions)),
         "ndcg_at_10": finite_float("ndcg_at_10", ndcg10),
     }
 
@@ -100,6 +105,15 @@ def positive_margin(anchor: np.ndarray, positive: np.ndarray, negative: np.ndarr
     return finite_float("positive_margin", np.mean(pos - neg))
 
 
+def positive_gt_negative_rate(anchor: np.ndarray, positive: np.ndarray, negative: np.ndarray) -> float:
+    anchor = normalize(anchor)
+    positive = normalize(positive)
+    negative = normalize(negative)
+    pos = np.sum(anchor * positive, axis=1)
+    neg = np.sum(anchor * negative, axis=1)
+    return finite_float("positive_gt_negative_rate", np.mean(pos > neg))
+
+
 def load_npz_slice(path: Path, keys: tuple[str, ...]) -> dict[str, np.ndarray]:
     with np.load(path) as data:
         arrays = {key: np.asarray(data[key]) for key in keys}
@@ -119,8 +133,10 @@ def collect_run(run_dir: Path) -> dict[str, dict[str, float]]:
         retrieval = retrieval_metrics(text["anchor"], text["positive"])
         results["all_nli_text_retrieval"] = {
             "recall_at_1": retrieval["recall_at_1"],
+            "recall_at_5": retrieval["recall_at_5"],
             "mrr": retrieval["mrr"],
             "positive_margin": positive_margin(text["anchor"], text["positive"], text["negative"]),
+            "positive_gt_negative_rate": positive_gt_negative_rate(text["anchor"], text["positive"], text["negative"]),
             "anisotropy": anisotropy(text["anchor"]),
         }
 
@@ -130,7 +146,9 @@ def collect_run(run_dir: Path) -> dict[str, dict[str, float]]:
         retrieval = retrieval_metrics(coco["text"], coco["image"])
         results["coco_image_text_transfer"] = {
             "recall_at_1": retrieval["recall_at_1"],
+            "recall_at_5": retrieval["recall_at_5"],
             "ndcg_at_10": retrieval["ndcg_at_10"],
+            "median_rank": retrieval["median_rank"],
             "image_anisotropy": anisotropy(coco["image"]),
         }
 
