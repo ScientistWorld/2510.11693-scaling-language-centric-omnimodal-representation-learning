@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -30,4 +30,10 @@
 - The COCO image-text constraint is now scored and retained (recall@1 0.15625 for both base and adapted; NDCG@10 slightly higher after adaptation), so the minimum core claim is supported.
 - Prepared a larger 4096-triplet / 512-eval confirmation run to push beyond the minimum.
 
+### [2026-05-31 10:28] - core_claim_plus
+- Reviewed job `964f0760-3d9`: the larger confirmation run strengthened the result on 512 held-out all-NLI triplets (base recall@1/MRR 0.2656/0.3231; LCO-EMB 0.3359/0.3954).
+- The COCO constraint remained measured and preserved (recall@1 0.15625 for both; NDCG@10 improved from 0.4096 to 0.4635).
+- Final `scoring/scores.json` contains both the benefit experiment and constraint experiment, so the environment is usable for future agents.
+
 ## Stop Justification
+- Stopping at `core_claim_plus`: the paper's actual LCO-EMB computation is implemented, runs end to end, improves the primary held-out text retrieval metric at two reduced scales, and preserves the measured multimodal transfer constraint. Remaining gaps are full MIEB benchmark coverage and paper-scale 2-epoch large-batch training, which are beyond the current compact gym target.

@@ -11,7 +11,7 @@ Check off items as you complete them. Order doesn't matter — work however make
 ## Scoring
 - [x] `scoring/reference.json` — scaled diagnostic targets plus paper-reported table context
 - [x] Workspace validated via `python validate.py --reference-only`
-- [x] `scoring/scores.json` — finite method-run numbers written; not yet core-claim quality
+- [x] `scoring/scores.json` — finite `core_claim_plus` numbers written by `scripts/evaluate.sh`
 - [x] `scoring/EXPERIMENTS.md` — high-level purpose of each experiment in `scores.json`
 - [x] `scoring/TARGETS.md` — primary, constraint, and ablation targets
 - [x] `scoring/CONSTRAINTS.md` — what a scientist must hold fixed
@@ -38,7 +38,7 @@ Check off items as you complete them. Order doesn't matter — work however make
 ## Milestones
 - [x] `method_runs` — executes end-to-end without errors
 - [x] `core_claim` — minimum experiment supports central claim
-- [ ] `core_claim_plus` — additional settings
+- [x] `core_claim_plus` — additional settings
 - [ ] `secondary_claims`
 - [ ] `majority`
 - [ ] `near_complete`
