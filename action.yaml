@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: core_claim_plus
-notes: "Run the existing LCO-EMB reproduction plus the new projection-only ablation baseline to test the paper's LoRA-vs-projection secondary claim."
+notes: "Retry after fixing the projection baseline import path. scripts/run.sh should reuse completed LCO artifacts and run only the projection ablation plus evaluation."

@@ -8,6 +8,12 @@
           "positive_margin": 0.015059998258948326,
           "recall_at_1": 0.3359375
         },
+        "linear_projection_text": {
+          "anisotropy": 0.4865749776363373,
+          "mrr": 0.5996007609028879,
+          "positive_margin": 0.08874530345201492,
+          "recall_at_1": 0.494140625
+        },
         "qwen2_5_vl_base": {
           "anisotropy": 0.7763202786445618,
           "mrr": 0.32310683323749595,
@@ -22,6 +28,11 @@
           "image_anisotropy": 0.9705662727355957,
           "ndcg_at_10": 0.4635255570082774,
           "recall_at_1": 0.15625
+        },
+        "linear_projection_text": {
+          "image_anisotropy": 0.8717986941337585,
+          "ndcg_at_10": 0.821674358232212,
+          "recall_at_1": 0.59375
         },
         "qwen2_5_vl_base": {
           "image_anisotropy": 0.9709308743476868,
