@@ -110,6 +110,13 @@ def apply_lora(model: torch.nn.Module, rank: int, alpha: int, dropout: float) ->
     return get_peft_model(model, config)
 
 
+def promote_trainable_parameters(model: torch.nn.Module) -> None:
+    """Keep LoRA adapter weights in fp32 while the frozen backbone stays compact."""
+    for param in model.parameters():
+        if param.requires_grad and param.dtype != torch.float32:
+            param.data = param.data.float()
+
+
 def last_token_pool(hidden: torch.Tensor, attention_mask: torch.Tensor) -> torch.Tensor:
     lengths = attention_mask.sum(dim=1).clamp(min=1) - 1
     return hidden[torch.arange(hidden.size(0), device=hidden.device), lengths]
@@ -282,6 +289,7 @@ def main() -> None:
     parser.add_argument("--lr", type=float, default=4e-4)
     parser.add_argument("--temperature", type=float, default=0.05)
     parser.add_argument("--max-grad-norm", type=float, default=1.0)
+    parser.add_argument("--max-skipped-updates", type=int, default=8)
     parser.add_argument("--max-length", type=int, default=128)
     parser.add_argument("--lora-r", type=int, default=64)
     parser.add_argument("--lora-alpha", type=int, default=16)
@@ -303,6 +311,7 @@ def main() -> None:
 
     freeze_non_decoder(model)
     model = apply_lora(model, args.lora_r, args.lora_alpha, args.lora_dropout)
+    promote_trainable_parameters(model)
     model.print_trainable_parameters()
     dataset = TripletDataset(Path(args.train_triplets), limit=args.limit_train, seed=args.seed)
     loader = DataLoader(dataset, batch_size=args.batch_size, shuffle=True, collate_fn=collate_triplets)
@@ -315,6 +324,7 @@ def main() -> None:
     optimizer.zero_grad(set_to_none=True)
     losses = []
     step = 0
+    skipped_updates = 0
     pending_microbatches = 0
     for _epoch in range(args.epochs):
         for idx, batch in enumerate(tqdm(loader, desc="lco-emb contrastive training")):
@@ -331,7 +341,14 @@ def main() -> None:
             pending_microbatches += 1
             if (idx + 1) % args.grad_accum == 0:
                 if args.max_grad_norm > 0:
-                    torch.nn.utils.clip_grad_norm_(trainable_params, args.max_grad_norm, error_if_nonfinite=True)
+                    grad_norm = torch.nn.utils.clip_grad_norm_(trainable_params, args.max_grad_norm, error_if_nonfinite=False)
+                    if not torch.isfinite(grad_norm):
+                        optimizer.zero_grad(set_to_none=True)
+                        skipped_updates += 1
+                        pending_microbatches = 0
+                        if skipped_updates > args.max_skipped_updates:
+                            raise FloatingPointError(f"Exceeded max skipped updates due to non-finite gradients ({skipped_updates})")
+                        continue
                 optimizer.step()
                 scheduler.step()
                 optimizer.zero_grad(set_to_none=True)
@@ -340,16 +357,26 @@ def main() -> None:
 
     if pending_microbatches > 0:
         if args.max_grad_norm > 0:
-            torch.nn.utils.clip_grad_norm_(trainable_params, args.max_grad_norm, error_if_nonfinite=True)
-        optimizer.step()
-        scheduler.step()
-        optimizer.zero_grad(set_to_none=True)
-        step += 1
+            grad_norm = torch.nn.utils.clip_grad_norm_(trainable_params, args.max_grad_norm, error_if_nonfinite=False)
+            if not torch.isfinite(grad_norm):
+                optimizer.zero_grad(set_to_none=True)
+                skipped_updates += 1
+                pending_microbatches = 0
+                if skipped_updates > args.max_skipped_updates:
+                    raise FloatingPointError(f"Exceeded max skipped updates due to non-finite gradients ({skipped_updates})")
+        if pending_microbatches > 0:
+            optimizer.step()
+            scheduler.step()
+            optimizer.zero_grad(set_to_none=True)
+            step += 1
 
     adapter_dir = out_dir / "adapter"
     model.save_pretrained(adapter_dir)
     tokenizer.save_pretrained(adapter_dir)
-    write_json(out_dir / "train_summary.json", {"loss_last": losses[-1], "loss_mean": float(np.mean(losses)), "updates": step, "args": vars(args)})
+    write_json(
+        out_dir / "train_summary.json",
+        {"loss_last": losses[-1], "loss_mean": float(np.mean(losses)), "updates": step, "skipped_updates": skipped_updates, "args": vars(args)},
+    )
     save_eval_artifacts(args, model, tokenizer, processor, "lco_text_lora", out_dir)
 
 

@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Retry reduced all-NLI LoRA contrastive training with finite-value guards, gradient clipping, and lower scaled-run LR; expect finite scores or an early numerical failure."
+notes: "Retry reduced all-NLI LoRA contrastive training with fp32 LoRA weights, lower LR, skipped non-finite updates, and stale-output cleanup; expect finite scores or a bounded numerical failure."

@@ -67,6 +67,9 @@ def main() -> None:
         for exp_name, metrics in collect_run(path).items():
             experiments.setdefault(exp_name, {"results": {}})["results"][method_name] = metrics
 
+    if not experiments:
+        raise FileNotFoundError("No evaluation metrics found. Run scripts/method.sh or scripts/run.sh before evaluating.")
+
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     Path(args.output).write_text(json.dumps({"experiments": experiments}, indent=2, sort_keys=True, allow_nan=False))
 
