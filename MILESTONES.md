@@ -36,4 +36,4 @@
 - Final `scoring/scores.json` contains both the benefit experiment and constraint experiment, so the environment is usable for future agents.
 
 ## Stop Justification
-- Stopping at `core_claim_plus`: the paper's actual LCO-EMB computation is implemented, runs end to end, improves the primary held-out text retrieval metric at two reduced scales, and preserves the measured multimodal transfer constraint. Remaining gaps are full MIEB benchmark coverage and paper-scale 2-epoch large-batch training, which are beyond the current compact gym target.
+- Completed at milestone `core_claim_plus`.

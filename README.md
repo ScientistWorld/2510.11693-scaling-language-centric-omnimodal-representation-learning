@@ -1,26 +1,148 @@
+# Overview
+
+- **Paper ID:** 2510.11693
+- **Title:** Scaling Language-Centric Omnimodal Representation Learning
+- **Domain:** Multimodal representation learning
+- **TL;DR:** The paper shows that pretrained MLLMs already contain latent cross-modal alignment, and that LoRA contrastive tuning on language-centric pairs can activate that alignment into a strong embedding model.
+
+## Short Summary
+
+The paper studies why MLLM-based embedding models outperform traditional CLIP-style models on difficult multimodal tasks. It proposes LCO-EMB, which fine-tunes the MLLM language decoder with LoRA and contrastive learning on language-centric triplets, then reuses the adapted decoder inside the multimodal model. Experiments report strong MIEB-Lite, audio-text, and video-text results, plus analyses showing reduced anisotropy and a relationship between generative capability and representation quality.
+
+## Key Results
+
+- On MIEB-Lite, the best LCO-EMB-Omni 7B multimodal variant reports 68.8 mean multilingual score.
+- On MIEB-Sub18 strategy comparisons, Qwen2.5-VL-3B with text-only LoRA reports 66.28 average versus 51.49 for the unadapted backbone.
+- The paper reports that LoRA contrastive tuning outperforms full fine-tuning, projection-only tuning, and CLIP-style multimodal contrastive tuning under the studied settings.
+
+---
+
 # Problem Definition
-
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+How can a multimodal generative model be converted into a strong general-purpose embedding model for text, image-text, and other multimodal retrieval-style tasks while preserving its pretrained multimodal knowledge?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Multimodal embeddings are used for retrieval, classification by similarity, visual document search, and semantic comparison. Existing contrastive systems often require very large paired multimodal datasets, but many important tasks need deeper multimodal and multilingual understanding than standard CLIP-style training provides.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system should produce embeddings that rank semantically matched items ahead of mismatched items, work across modality boundaries, and avoid collapsing representations into an anisotropic space. Improvements should be measured against the unadapted backbone and standard embedding baselines under fixed model and data budgets.
+
+---
+
+# Paper's Method
+
+## Key Contribution
+
+The paper proposes Language-Centric Omnimodal Embedding (LCO-EMB), which converts a pretrained multimodal generative model into an embedding model through lightweight language-centric contrastive refinement.
+
+## Approach
+
+The method starts from an MLLM backbone such as Qwen2.5-VL, Qwen2.5-Omni, or LLaVA-Next. For the text-only variant, it fine-tunes the language decoder with LoRA while freezing the modality encoders and projectors. Training uses all-NLI-style triplets: a premise anchor, an entailment positive, and a contradiction hard negative. The objective is InfoNCE contrastive learning over normalized embeddings, with AdamW, cosine schedule, peak learning rate `4e-4`, batch size 768, and two epochs in the paper. The paper reports LoRA rank 64 and alpha 16 for text-only variants.
+
+After contrastive refinement, the adapted decoder is used inside the original multimodal model so the existing latent multimodal alignment can transfer the text-only embedding improvement to non-text inputs. The paper argues that LoRA is important because it minimally perturbs pretrained generative knowledge and preserves the latent cross-modal alignment.
+
+## Main Claims
+
+The primary claim is that language-centric contrastive refinement of an MLLM yields strong multimodal embeddings with far less multimodal paired data than CLIP-style systems.
+
+Secondary claims are that text-only contrastive learning reduces anisotropy across modalities, improves cross-modal similarity structure, LoRA is better than full fine-tuning or projection-only adaptation for this setting, and stronger generative backbones have higher representation potential after the same contrastive refinement.
+
+---
+
+# Evaluation
+
+## Metrics
+
+Retrieval tasks are measured with Recall@1, MRR, and nDCG@10 depending on the task format. Semantic-similarity tasks use correlation between embedding similarity and human similarity labels. Linear probing and zero-shot classification use accuracy, document retrieval uses nDCG@5, and clustering uses NMI.
+
+Representation collapse is tracked with anisotropy: the mean pairwise cosine similarity among embeddings from random examples. Lower anisotropy indicates a more dispersed representation space and is an important constraint metric because a useful embedding model should improve retrieval without merely collapsing all inputs together.
+
+## Baselines and Targets
+
+The primary baseline is the unadapted pretrained multimodal generative backbone used as an embedding model. Paper-reported comparison targets include MIEB-Lite and MIEB-Sub18 category averages from Tables 1 and 3.
+
+## Evaluation Protocol
+
+For this reproduction, the method writes embedding artifacts for held-out all-NLI triplets and a COCO image-text subset. The evaluator reads only those artifacts and computes retrieval and anisotropy metrics. This scaled protocol tests the paper's central claim that lightweight language-centric adaptation improves similarity matching and representation geometry while keeping the same pretrained backbone.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 16m | **GPU**: 0.0h
+
+<details>
+<summary>Progress Log</summary>
+
+<!-- Write your progress here -->
+
+</details>
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 28m | **GPU**: 0.7h
+- **Jobs**: 5 total (4 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-31 08:20] - none
+- Read the paper summary and extracted the core LCO-EMB reproduction target.
+- Implemented the method, evaluation scaffolding, downloads, and container setup.
+- Preparing the first compute-node smoke test; no milestone above `none` is claimed until the job runs successfully.
+
+### [2026-05-31 08:40] - none
+- Audited continuation state and found no completed job artifacts or scores.
+- Fixed training-loop and scoring-reference issues before resubmitting a smaller smoke test.
+
+### [2026-05-31 09:05] - none
+- Reviewed job `51dc5bcf-986`: the method executed mechanically, but the adapted training produced NaN loss and non-finite metrics.
+- Added finite-metric guards, gradient clipping, and a reduced scaled-run learning rate before resubmitting; no milestone above `none` is claimed until the reproduced scores are finite and meaningful.
+
+### [2026-05-31 09:22] - none
+- Reviewed job `d8815e35-ece`: finite guards stopped training on non-finite accumulated gradients before writing adapted results.
+- Kept the milestone at `none` and prepared another retry with fp32 LoRA adapter weights, lower LR, skipped overflow updates, and stale-output cleanup.
+
+### [2026-05-31 09:40] - method_runs
+- Reviewed job `97e50f9f-4ca`: LCO-EMB LoRA contrastive training completed with finite loss, finite held-out all-NLI metrics, and `scoring/scores.json` written by the evaluator.
+- The adapted model did not yet beat the unadapted base, so `core_claim` is not claimed; next run expands the reduced experiment and fixes image-prompt handling for the COCO constraint target.
+
+### [2026-05-31 10:05] - core_claim
+- Reviewed job `55990e91-8ae`: with 2048 all-NLI train triplets and batch size 4, LCO-EMB improved held-out text retrieval over the frozen base (recall@1 0.3125 vs 0.2930, MRR 0.3854 vs 0.3686).
+- The COCO image-text constraint is now scored and retained (recall@1 0.15625 for both base and adapted; NDCG@10 slightly higher after adaptation), so the minimum core claim is supported.
+- Prepared a larger 4096-triplet / 512-eval confirmation run to push beyond the minimum.
+
+### [2026-05-31 10:28] - core_claim_plus
+- Reviewed job `964f0760-3d9`: the larger confirmation run strengthened the result on 512 held-out all-NLI triplets (base recall@1/MRR 0.2656/0.3231; LCO-EMB 0.3359/0.3954).
+- The COCO constraint remained measured and preserved (recall@1 0.15625 for both; NDCG@10 improved from 0.4096 to 0.4635).
+- Final `scoring/scores.json` contains both the benefit experiment and constraint experiment, so the environment is usable for future agents.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim_plus`.
