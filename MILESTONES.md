@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-05-31 11:50] - core_claim_plus
+- Re-audited the existing reproduction against the paper text and confirmed the implemented method is LCO-EMB's actual LoRA contrastive decoder refinement on all-NLI triplets with frozen non-decoder components.
+- Re-ran `python validate.py --compare`; scoring, import separation, train/test split evaluation, and artifact-based evaluation checks all pass.
+- No new GPU job is needed: the workspace already contains validated `core_claim_plus` artifacts and final packaging.
+
 ### [2026-05-31 09:31] - core_claim_plus
 - Audited the inherited reproduction state and confirmed the method implements the paper's text-only LCO-EMB algorithm: Qwen2.5-VL decoder LoRA contrastive tuning on all-NLI triplets.
 - Re-ran artifact-only evaluation and `python validate.py --compare`; all structural and score checks passed.

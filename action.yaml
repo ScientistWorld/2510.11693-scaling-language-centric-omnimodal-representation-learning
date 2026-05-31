@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Packager audit passed: download paths line up, public artifact URLs resolve, and validate.py --post-design passes."
+notes: "Verifier audit passed: paper-method cross-check confirms LCO-EMB LoRA contrastive decoder refinement, and python validate.py --compare passes on the packaged core_claim_plus artifacts."
