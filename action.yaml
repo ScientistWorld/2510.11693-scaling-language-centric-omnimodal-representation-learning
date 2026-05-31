@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Run scoring-only train/test split evaluators from saved embedding artifacts; populate scores_train.json and scores_test.json."
+notes: "Disjoint hash split over saved embeddings; 33 train scalar scores and 33 test scalar scores across 2 experiments and 3 methods; train/test values differ without collapse, no nulls, method keys match; caveat: linear projection ablation remains strongest on this reduced run."
