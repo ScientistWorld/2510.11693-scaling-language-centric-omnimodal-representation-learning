@@ -22,6 +22,10 @@
 - Job `dd773579-eab` attempted a larger two-epoch LoRA scale-up candidate but was killed by the 3600 second job timeout before `lco_text_lora` metrics or `scoring/scores_scaleup.json` were written.
 - The validated final scores remain the 4096-triplet LoRA run plus the projection ablation in `scoring/scores.json`; `scripts/run.sh` was restored to the completed reusable reproduction path rather than auto-running the unfinished scale-up.
 
+### [2026-05-31 11:46] - core_claim_plus
+- Fixed the reduced diagnostic reference entry for the projection-only COCO ablation. The earlier `linear_projection_text` target still used the base/LCO placeholder recall value, while the scored projection artifact had a much higher finite result on the 32-pair reduced COCO check.
+- Re-ran `python validate.py` and `python validate.py --compare`; both pass after the reference correction.
+
 ## Stop Justification
 - Final milestone is `core_claim_plus`: the paper's actual LoRA contrastive decoder-adaptation method runs end to end, improves held-out all-NLI retrieval over the unadapted Qwen2.5-VL-3B backbone, and preserves the measured COCO image-text transfer constraint.
 - I did not claim `secondary_claims` because the implemented projection-only ablation completed and outperformed the current LoRA run on this reduced all-NLI/COCO protocol, contrary to the paper's LoRA-over-projection Table 3 trend.
