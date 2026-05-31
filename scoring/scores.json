@@ -3,10 +3,10 @@
     "all_nli_text_retrieval": {
       "results": {
         "lco_emb_text_lora": {
-          "anisotropy": NaN,
-          "mrr": 0.042446461660852905,
-          "positive_margin": NaN,
-          "recall_at_1": 0.0078125
+          "anisotropy": 0.7483721375465393,
+          "mrr": 0.39498255161516355,
+          "positive_margin": 0.017398269847035408,
+          "recall_at_1": 0.328125
         },
         "qwen2_5_vl_base": {
           "anisotropy": 0.7478222250938416,
