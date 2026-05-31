@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
+action: done
 gpus: 1
 test: false
-milestone: core_claim
-notes: ""
+milestone: core_claim_plus
+notes: "Validated completed reduced-scale LCO-EMB reproduction: LoRA contrastive decoder adaptation improves held-out all-NLI retrieval over the base and preserves the COCO image-text transfer constraint. python validate.py --compare passes."
