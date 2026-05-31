@@ -14,6 +14,15 @@ provided COCO 2017 validation captions/images for cross-modal evaluation. Do
 not add external labeled retrieval data, larger contrastive corpora, or extra
 caption datasets.
 
+The standardized reduced run uses:
+- `data/downloads/all-nli/triplet/train-00000-of-00001.parquet` for training triplets
+- `data/downloads/all-nli/triplet/dev-00000-of-00001.parquet` for held-out text retrieval
+- `data/downloads/coco/annotations/captions_val2017.json` and `data/downloads/coco/val2017` for image-text transfer
+
+Keep the default reduced limits in `scripts/run.sh` unless explicitly reporting
+a separate scale-up result: 4096 training triplets, 512 held-out text triplets,
+and 32 COCO validation image-caption pairs.
+
 ## Evaluation
 
 Evaluate by writing artifacts in the same format under `outputs/` and running

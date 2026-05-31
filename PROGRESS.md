@@ -24,12 +24,13 @@
 - Job `964f0760-3d9` confirms the core claim at a larger reduced setting. On 4096 train triplets and 512 held-out eval triplets, base recall@1/MRR/NDCG@10 were 0.2656/0.3231/0.3435, while LCO-EMB reached 0.3359/0.3954/0.4125. The COCO constraint was preserved: recall@1 stayed 0.15625 for both base and adapted models, and NDCG@10 improved from 0.4096 to 0.4635.
 - Job `a9d71af4-d61` completed the 4096-triplet LCO-EMB run again but failed immediately when launching the projection-only ablation because `baseline/projection_adapter.py` could not import `method.train_lco` when executed as a path script. The valid LCO artifacts from this job are retained for the follow-up projection-only run.
 - Job `fda2d32f-eac` successfully ran the projection-only ablation and regenerated `scoring/scores.json`. On the scaled all-NLI diagnostic, the projection baseline reached recall@1/MRR 0.4941/0.5996, above the current LCO-EMB run at 0.3359/0.3954; on the scaled COCO check, projection reached recall@1/NDCG@10 0.5938/0.8217. This does not support the paper's LoRA-over-projection secondary claim under the current reduced protocol, so the milestone remains `core_claim_plus`.
+- Job `dd773579-eab` attempted a larger two-epoch LoRA candidate with 8192 all-NLI triplets and gradient accumulation 16. It progressed normally to 1752/2048 microbatches but was killed by the 3600 second job timeout before adapted metrics were saved, so no scale-up result is claimed.
 - Paper reference context: Table 3 reports Qwen2.5-VL-3B base average 51.49 on MIEB-Sub18 and LCO-EMB text-only average 66.28.
 
 ## Remaining
 
 - The compact gym is complete through `core_claim_plus`.
-- The projection-only training-strategy baseline now runs and is scored, but it currently beats the LoRA run on this reduced all-NLI/COCO protocol. The next job tries a larger two-epoch LoRA candidate before deciding whether the secondary ablation claim can be reproduced here.
+- The projection-only training-strategy baseline now runs and is scored, but it currently beats the LoRA run on this reduced all-NLI/COCO protocol. A larger two-epoch LoRA attempt timed out before metrics, so the secondary ablation claim remains unreproduced.
 - Higher milestones beyond that would require packaging/running broader MIEB benchmark coverage and paper-scale two-epoch large-batch training.
 
 ## Issues
@@ -43,6 +44,7 @@
 - The first two GPU runs exposed numerical instability at the paper's reported LR and then at LR 2e-5 under reduced effective batch size. Evaluation now rejects non-finite metrics instead of serializing invalid JSON values.
 - The first finite run did not include the COCO constraint score because Qwen-VL image prompts need an explicit image placeholder. The image path has been patched to use the processor chat template.
 - The larger confirmation skipped 2 non-finite reduced-batch updates but completed with 126 optimizer updates and finite metrics. This is documented in `outputs/lco_emb/train_summary.json`; the evaluator rejects non-finite scores.
+- The unfinished scale-up job wrote only base metrics under `outputs/lco_emb_scaleup`; those partial artifacts are not referenced by `scripts/evaluate.sh` or `scoring/scores.json`.
 
 ## Deviations from Paper
 

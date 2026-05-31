@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Run the larger two-epoch LoRA scale-up candidate in outputs/lco_emb_scaleup and write scoring/scores_scaleup.json to test whether the LoRA-over-projection secondary claim can be recovered."
+notes: "Reproduced the core LCO-EMB claim with finite artifact-based scores and packaged the projection ablation; secondary LoRA-over-projection claim was not recovered on the reduced protocol."
