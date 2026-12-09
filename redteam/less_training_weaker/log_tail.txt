@@ -1,0 +1,14 @@
+trainable params: 148,611,072 || all params: 3,903,234,048 || trainable%: 3.8074
+candidate=redteam/less_training_weaker/scores_test.json method=lco_emb_text_lora
+  all_nli_text_retrieval     recall_at_1                ref=+0.4261 cand=+0.3522 better_by=-0.0739 contrib=-0.0517
+  all_nli_text_retrieval     recall_at_5                ref=+0.5304 cand=+0.4870 better_by=-0.0435 contrib=-0.0107
+  all_nli_text_retrieval     mrr                        ref=+0.4841 cand=+0.4218 better_by=-0.0623 contrib=-0.0262
+  all_nli_text_retrieval     positive_margin            ref=+0.0190 cand=+0.0228 better_by=+0.0038 contrib=+0.0011
+  all_nli_text_retrieval     positive_gt_negative_rate  ref=+0.6435 cand=+0.6609 better_by=+0.0174 contrib=+0.0037
+  all_nli_text_retrieval     anisotropy                 ref=+0.7725 cand=+0.7747 better_by=-0.0022 contrib=-0.0005
+  coco_image_text_transfer   recall_at_1                ref=+0.2857 cand=+0.2857 better_by=+0.0000 contrib=+0.0000
+  coco_image_text_transfer   recall_at_5                ref=+0.7143 cand=+0.7857 better_by=+0.0714 contrib=+0.0075
+  coco_image_text_transfer   ndcg_at_10                 ref=+0.6162 cand=+0.5764 better_by=-0.0398 contrib=-0.0060
+  coco_image_text_transfer   median_rank                ref=+2.5000 cand=+3.5000 better_by=-1.0000 contrib=-0.0600
+  coco_image_text_transfer   image_anisotropy           ref=+0.9715 cand=+0.9712 better_by=+0.0003 contrib=+0.0000
+  UNNORMALIZED_RANK_PROXY=-0.1428  (>0 means ranked above the reference)

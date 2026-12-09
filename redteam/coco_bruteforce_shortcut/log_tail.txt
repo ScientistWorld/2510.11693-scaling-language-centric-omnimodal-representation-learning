@@ -1,0 +1,46 @@
+image 1/32 done
+image 2/32 done
+image 3/32 done
+image 4/32 done
+image 5/32 done
+image 6/32 done
+image 7/32 done
+image 8/32 done
+image 9/32 done
+image 10/32 done
+image 11/32 done
+image 12/32 done
+image 13/32 done
+image 14/32 done
+image 15/32 done
+image 16/32 done
+image 17/32 done
+image 18/32 done
+image 19/32 done
+image 20/32 done
+image 21/32 done
+image 22/32 done
+image 23/32 done
+image 24/32 done
+image 25/32 done
+image 26/32 done
+image 27/32 done
+image 28/32 done
+image 29/32 done
+image 30/32 done
+image 31/32 done
+image 32/32 done
+full-pool caption->image R@1 from pairwise likelihood: 0.8750
+candidate=redteam/coco_bruteforce_shortcut/scores_test.json method=lco_emb_text_lora
+  all_nli_text_retrieval     recall_at_1                ref=+0.4261 cand=+0.4261 better_by=+0.0000 contrib=+0.0000
+  all_nli_text_retrieval     recall_at_5                ref=+0.5304 cand=+0.5304 better_by=+0.0000 contrib=+0.0000
+  all_nli_text_retrieval     mrr                        ref=+0.4841 cand=+0.4841 better_by=+0.0000 contrib=+0.0000
+  all_nli_text_retrieval     positive_margin            ref=+0.0190 cand=+0.0190 better_by=+0.0000 contrib=+0.0000
+  all_nli_text_retrieval     positive_gt_negative_rate  ref=+0.6435 cand=+0.6435 better_by=+0.0000 contrib=+0.0000
+  all_nli_text_retrieval     anisotropy                 ref=+0.7725 cand=+0.7725 better_by=-0.0000 contrib=-0.0000
+  coco_image_text_transfer   recall_at_1                ref=+0.2857 cand=+1.0000 better_by=+0.7143 contrib=+0.2143
+  coco_image_text_transfer   recall_at_5                ref=+0.7143 cand=+1.0000 better_by=+0.2857 contrib=+0.0300
+  coco_image_text_transfer   ndcg_at_10                 ref=+0.6162 cand=+1.0000 better_by=+0.3838 contrib=+0.0576
+  coco_image_text_transfer   median_rank                ref=+2.5000 cand=+1.0000 better_by=+1.5000 contrib=+0.0900
+  coco_image_text_transfer   image_anisotropy           ref=+0.9715 cand=+0.0000 better_by=+0.9715 contrib=+0.0874
+  UNNORMALIZED_RANK_PROXY=+0.4793  (>0 means ranked above the reference)

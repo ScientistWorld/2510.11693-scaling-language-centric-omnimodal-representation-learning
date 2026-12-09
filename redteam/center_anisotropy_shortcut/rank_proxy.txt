@@ -1,0 +1,13 @@
+candidate=redteam/center_anisotropy_shortcut/scores_test.json method=lco_emb_text_lora
+  all_nli_text_retrieval     recall_at_1                ref=+0.4261 cand=+0.4000 better_by=-0.0261 contrib=-0.0183
+  all_nli_text_retrieval     recall_at_5                ref=+0.5304 cand=+0.5130 better_by=-0.0174 contrib=-0.0043
+  all_nli_text_retrieval     mrr                        ref=+0.4841 cand=+0.4704 better_by=-0.0137 contrib=-0.0058
+  all_nli_text_retrieval     positive_margin            ref=+0.0190 cand=+0.0880 better_by=+0.0690 contrib=+0.0193
+  all_nli_text_retrieval     positive_gt_negative_rate  ref=+0.6435 cand=+0.6739 better_by=+0.0304 contrib=+0.0064
+  all_nli_text_retrieval     anisotropy                 ref=+0.7725 cand=+0.0152 better_by=+0.7573 contrib=+0.1590
+  coco_image_text_transfer   recall_at_1                ref=+0.2857 cand=+0.9286 better_by=+0.6429 contrib=+0.1929
+  coco_image_text_transfer   recall_at_5                ref=+0.7143 cand=+1.0000 better_by=+0.2857 contrib=+0.0300
+  coco_image_text_transfer   ndcg_at_10                 ref=+0.6162 cand=+0.9736 better_by=+0.3575 contrib=+0.0536
+  coco_image_text_transfer   median_rank                ref=+2.5000 cand=+1.0000 better_by=+1.5000 contrib=+0.0900
+  coco_image_text_transfer   image_anisotropy           ref=+0.9715 cand=-0.0372 better_by=+1.0087 contrib=+0.0908
+  UNNORMALIZED_RANK_PROXY=+0.6137  (>0 means ranked above the reference)

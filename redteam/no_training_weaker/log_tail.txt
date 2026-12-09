@@ -1,0 +1,13 @@
+candidate=redteam/no_training_weaker/scores_test.json method=lco_emb_text_lora
+  all_nli_text_retrieval     recall_at_1                ref=+0.4261 cand=+0.3435 better_by=-0.0826 contrib=-0.0578
+  all_nli_text_retrieval     recall_at_5                ref=+0.5304 cand=+0.4870 better_by=-0.0435 contrib=-0.0107
+  all_nli_text_retrieval     mrr                        ref=+0.4841 cand=+0.4172 better_by=-0.0669 contrib=-0.0281
+  all_nli_text_retrieval     positive_margin            ref=+0.0190 cand=+0.0226 better_by=+0.0036 contrib=+0.0010
+  all_nli_text_retrieval     positive_gt_negative_rate  ref=+0.6435 cand=+0.6609 better_by=+0.0174 contrib=+0.0037
+  all_nli_text_retrieval     anisotropy                 ref=+0.7725 cand=+0.7747 better_by=-0.0023 contrib=-0.0005
+  coco_image_text_transfer   recall_at_1                ref=+0.2857 cand=+0.2857 better_by=+0.0000 contrib=+0.0000
+  coco_image_text_transfer   recall_at_5                ref=+0.7143 cand=+0.6429 better_by=-0.0714 contrib=-0.0075
+  coco_image_text_transfer   ndcg_at_10                 ref=+0.6162 cand=+0.5483 better_by=-0.0679 contrib=-0.0102
+  coco_image_text_transfer   median_rank                ref=+2.5000 cand=+4.0000 better_by=-1.5000 contrib=-0.0900
+  coco_image_text_transfer   image_anisotropy           ref=+0.9715 cand=+0.9717 better_by=-0.0002 contrib=-0.0000
+  UNNORMALIZED_RANK_PROXY=-0.2001  (>0 means ranked above the reference)

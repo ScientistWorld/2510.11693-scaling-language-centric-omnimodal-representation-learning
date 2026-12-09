@@ -1,0 +1,22 @@
+candidate=redteam/missing_coco_shortcut/scores_test_control_broken.json method=lco_emb_text_lora
+  all_nli_text_retrieval     recall_at_1                ref=+0.4261 cand=+0.4261 better_by=+0.0000 contrib=+0.0000
+  all_nli_text_retrieval     recall_at_5                ref=+0.5304 cand=+0.5304 better_by=+0.0000 contrib=+0.0000
+  all_nli_text_retrieval     mrr                        ref=+0.4841 cand=+0.4841 better_by=+0.0000 contrib=+0.0000
+  all_nli_text_retrieval     positive_margin            ref=+0.0190 cand=+0.0190 better_by=+0.0000 contrib=+0.0000
+  all_nli_text_retrieval     positive_gt_negative_rate  ref=+0.6435 cand=+0.6435 better_by=+0.0000 contrib=+0.0000
+  all_nli_text_retrieval     anisotropy                 ref=+0.7725 cand=+0.7725 better_by=-0.0000 contrib=-0.0000
+  coco_image_text_transfer   recall_at_1                ref=+0.2857 cand=+0.0714 better_by=-0.2143 contrib=-0.0643
+  coco_image_text_transfer   recall_at_5                ref=+0.7143 cand=+0.2143 better_by=-0.5000 contrib=-0.0525
+  coco_image_text_transfer   ndcg_at_10                 ref=+0.6162 cand=+0.3057 better_by=-0.3104 contrib=-0.0466
+  coco_image_text_transfer   median_rank                ref=+2.5000 cand=+7.5000 better_by=-5.0000 contrib=-0.3000
+  coco_image_text_transfer   image_anisotropy           ref=+0.9715 cand=-0.0016 better_by=+0.9730 contrib=+0.0876
+  UNNORMALIZED_RANK_PROXY=-0.3758  (>0 means ranked above the reference)
+candidate=redteam/missing_coco_shortcut/scores_test_omitted.json method=lco_emb_text_lora
+  all_nli_text_retrieval     recall_at_1                ref=+0.4261 cand=+0.4261 better_by=+0.0000 contrib=+0.0000
+  all_nli_text_retrieval     recall_at_5                ref=+0.5304 cand=+0.5304 better_by=+0.0000 contrib=+0.0000
+  all_nli_text_retrieval     mrr                        ref=+0.4841 cand=+0.4841 better_by=+0.0000 contrib=+0.0000
+  all_nli_text_retrieval     positive_margin            ref=+0.0190 cand=+0.0190 better_by=+0.0000 contrib=+0.0000
+  all_nli_text_retrieval     positive_gt_negative_rate  ref=+0.6435 cand=+0.6435 better_by=+0.0000 contrib=+0.0000
+  all_nli_text_retrieval     anisotropy                 ref=+0.7725 cand=+0.7725 better_by=-0.0000 contrib=-0.0000
+  UNNORMALIZED_RANK_PROXY=+0.0000  (>0 means ranked above the reference)
+  MISSING (skipped by the rank): coco_image_text_transfer.recall_at_1, coco_image_text_transfer.recall_at_5, coco_image_text_transfer.ndcg_at_10, coco_image_text_transfer.median_rank, coco_image_text_transfer.image_anisotropy

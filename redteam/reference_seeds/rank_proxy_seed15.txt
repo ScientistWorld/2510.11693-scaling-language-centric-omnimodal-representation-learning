@@ -1,0 +1,13 @@
+candidate=redteam/reference_seeds/scores_test_seed15.json method=lco_emb_text_lora
+  all_nli_text_retrieval     recall_at_1                ref=+0.4261 cand=+0.4217 better_by=-0.0043 contrib=-0.0030
+  all_nli_text_retrieval     recall_at_5                ref=+0.5304 cand=+0.5261 better_by=-0.0043 contrib=-0.0011
+  all_nli_text_retrieval     mrr                        ref=+0.4841 cand=+0.4791 better_by=-0.0050 contrib=-0.0021
+  all_nli_text_retrieval     positive_margin            ref=+0.0190 cand=+0.0204 better_by=+0.0014 contrib=+0.0004
+  all_nli_text_retrieval     positive_gt_negative_rate  ref=+0.6435 cand=+0.6522 better_by=+0.0087 contrib=+0.0018
+  all_nli_text_retrieval     anisotropy                 ref=+0.7725 cand=+0.7701 better_by=+0.0023 contrib=+0.0005
+  coco_image_text_transfer   recall_at_1                ref=+0.2857 cand=+0.2857 better_by=+0.0000 contrib=+0.0000
+  coco_image_text_transfer   recall_at_5                ref=+0.7143 cand=+0.7143 better_by=+0.0000 contrib=+0.0000
+  coco_image_text_transfer   ndcg_at_10                 ref=+0.6162 cand=+0.6085 better_by=-0.0077 contrib=-0.0012
+  coco_image_text_transfer   median_rank                ref=+2.5000 cand=+3.0000 better_by=-0.5000 contrib=-0.0300
+  coco_image_text_transfer   image_anisotropy           ref=+0.9715 cand=+0.9709 better_by=+0.0006 contrib=+0.0001
+  UNNORMALIZED_RANK_PROXY=-0.0346  (>0 means ranked above the reference)

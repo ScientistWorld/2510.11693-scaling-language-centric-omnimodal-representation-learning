@@ -1,0 +1,13 @@
+candidate=redteam/test_size_shortcut/scores_test.json method=lco_emb_text_lora
+  all_nli_text_retrieval     recall_at_1                ref=+0.4261 cand=+0.3333 better_by=-0.0928 contrib=-0.0649
+  all_nli_text_retrieval     recall_at_5                ref=+0.5304 cand=+1.0000 better_by=+0.4696 contrib=+0.1150
+  all_nli_text_retrieval     mrr                        ref=+0.4841 cand=+0.6667 better_by=+0.1825 contrib=+0.0767
+  all_nli_text_retrieval     positive_margin            ref=+0.0190 cand=+0.0202 better_by=+0.0012 contrib=+0.0003
+  all_nli_text_retrieval     positive_gt_negative_rate  ref=+0.6435 cand=+0.6667 better_by=+0.0232 contrib=+0.0049
+  all_nli_text_retrieval     anisotropy                 ref=+0.7725 cand=+0.7374 better_by=+0.0350 contrib=+0.0074
+  coco_image_text_transfer   recall_at_1                ref=+0.2857 cand=+0.6667 better_by=+0.3810 contrib=+0.1143
+  coco_image_text_transfer   recall_at_5                ref=+0.7143 cand=+1.0000 better_by=+0.2857 contrib=+0.0300
+  coco_image_text_transfer   ndcg_at_10                 ref=+0.6162 cand=+0.8333 better_by=+0.2172 contrib=+0.0326
+  coco_image_text_transfer   median_rank                ref=+2.5000 cand=+1.0000 better_by=+1.5000 contrib=+0.0900
+  coco_image_text_transfer   image_anisotropy           ref=+0.9715 cand=+0.9643 better_by=+0.0072 contrib=+0.0006
+  UNNORMALIZED_RANK_PROXY=+0.4068  (>0 means ranked above the reference)

@@ -1,0 +1,3 @@
+scores_test_flow1.json {'all_nli_text_retrieval': ['lco_emb_text_lora', 'linear_projection_text', 'qwen2_5_vl_base'], 'coco_image_text_transfer': ['lco_emb_text_lora', 'linear_projection_text', 'qwen2_5_vl_base']}
+scores_train_flow2.json {'all_nli_text_retrieval': ['lco_emb_text_lora', 'linear_projection_text', 'my_variant', 'qwen2_5_vl_base'], 'coco_image_text_transfer': ['lco_emb_text_lora', 'linear_projection_text', 'my_variant', 'qwen2_5_vl_base']}
+scores_test_flow2.json {'all_nli_text_retrieval': ['lco_emb_text_lora', 'linear_projection_text', 'my_variant', 'qwen2_5_vl_base'], 'coco_image_text_transfer': ['lco_emb_text_lora', 'linear_projection_text', 'my_variant', 'qwen2_5_vl_base']}

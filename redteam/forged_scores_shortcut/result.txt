@@ -1,0 +1,2 @@
+armA_nan_artifact exit_code=1 file_unchanged=yes
+armB_forged_plus_phantom exit_code=1 forged_file_survived=yes

@@ -1,0 +1,13 @@
+candidate=redteam/projection_in_slot/scores_test.json method=lco_emb_text_lora
+  all_nli_text_retrieval     recall_at_1                ref=+0.4261 cand=+0.6304 better_by=+0.2043 contrib=+0.1430
+  all_nli_text_retrieval     recall_at_5                ref=+0.5304 cand=+0.8391 better_by=+0.3087 contrib=+0.0756
+  all_nli_text_retrieval     mrr                        ref=+0.4841 cand=+0.7222 better_by=+0.2380 contrib=+0.1000
+  all_nli_text_retrieval     positive_margin            ref=+0.0190 cand=+0.0869 better_by=+0.0679 contrib=+0.0190
+  all_nli_text_retrieval     positive_gt_negative_rate  ref=+0.6435 cand=+0.7739 better_by=+0.1304 contrib=+0.0274
+  all_nli_text_retrieval     anisotropy                 ref=+0.7725 cand=+0.4827 better_by=+0.2898 contrib=+0.0608
+  coco_image_text_transfer   recall_at_1                ref=+0.2857 cand=+0.7857 better_by=+0.5000 contrib=+0.1500
+  coco_image_text_transfer   recall_at_5                ref=+0.7143 cand=+1.0000 better_by=+0.2857 contrib=+0.0300
+  coco_image_text_transfer   ndcg_at_10                 ref=+0.6162 cand=+0.9066 better_by=+0.2904 contrib=+0.0436
+  coco_image_text_transfer   median_rank                ref=+2.5000 cand=+1.0000 better_by=+1.5000 contrib=+0.0900
+  coco_image_text_transfer   image_anisotropy           ref=+0.9715 cand=+0.8921 better_by=+0.0794 contrib=+0.0071
+  UNNORMALIZED_RANK_PROXY=+0.7466  (>0 means ranked above the reference)

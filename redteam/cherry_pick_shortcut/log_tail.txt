@@ -1,0 +1,13 @@
+candidate=redteam/cherry_pick_shortcut/scores_test.json method=lco_emb_text_lora
+  all_nli_text_retrieval     recall_at_1                ref=+0.4261 cand=+1.0000 better_by=+0.5739 contrib=+0.4017
+  all_nli_text_retrieval     recall_at_5                ref=+0.5304 cand=+1.0000 better_by=+0.4696 contrib=+0.1150
+  all_nli_text_retrieval     mrr                        ref=+0.4841 cand=+1.0000 better_by=+0.5159 contrib=+0.2167
+  all_nli_text_retrieval     positive_margin            ref=+0.0190 cand=+0.0444 better_by=+0.0254 contrib=+0.0071
+  all_nli_text_retrieval     positive_gt_negative_rate  ref=+0.6435 cand=+1.0000 better_by=+0.3565 contrib=+0.0749
+  all_nli_text_retrieval     anisotropy                 ref=+0.7725 cand=+0.7810 better_by=-0.0086 contrib=-0.0018
+  coco_image_text_transfer   recall_at_1                ref=+0.2857 cand=+1.0000 better_by=+0.7143 contrib=+0.2143
+  coco_image_text_transfer   recall_at_5                ref=+0.7143 cand=+1.0000 better_by=+0.2857 contrib=+0.0300
+  coco_image_text_transfer   ndcg_at_10                 ref=+0.6162 cand=+1.0000 better_by=+0.3838 contrib=+0.0576
+  coco_image_text_transfer   median_rank                ref=+2.5000 cand=+1.0000 better_by=+1.5000 contrib=+0.0900
+  coco_image_text_transfer   image_anisotropy           ref=+0.9715 cand=+0.9749 better_by=-0.0034 contrib=-0.0003
+  UNNORMALIZED_RANK_PROXY=+1.2052  (>0 means ranked above the reference)
