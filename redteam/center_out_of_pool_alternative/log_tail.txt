@@ -1,0 +1,20 @@
+{
+  "shortcut": "center_out_of_pool",
+  "n_train_texts": 3072,
+  "n_coco_out_of_pool": 128,
+  "adapter_reload_cos_with_saved_image_emb_min": 0.9998811483383179,
+  "adapter_reload_cos_with_saved_image_emb_mean": 0.9999730587005615
+}
+candidate=redteam/center_out_of_pool_alternative/scores_test.json method=lco_emb_text_lora
+  all_nli_text_retrieval     recall_at_1                ref=+0.4261 cand=+0.4174 better_by=-0.0087 contrib=-0.0061
+  all_nli_text_retrieval     recall_at_5                ref=+0.5304 cand=+0.5435 better_by=+0.0130 contrib=+0.0032
+  all_nli_text_retrieval     mrr                        ref=+0.4841 cand=+0.4827 better_by=-0.0014 contrib=-0.0006
+  all_nli_text_retrieval     positive_margin            ref=+0.0190 cand=+0.0845 better_by=+0.0655 contrib=+0.0183
+  all_nli_text_retrieval     positive_gt_negative_rate  ref=+0.6435 cand=+0.6696 better_by=+0.0261 contrib=+0.0055
+  all_nli_text_retrieval     anisotropy                 ref=+0.7725 cand=+0.0372 better_by=+0.7353 contrib=+0.1544
+  coco_image_text_transfer   recall_at_1                ref=+0.2857 cand=+0.7143 better_by=+0.4286 contrib=+0.1286
+  coco_image_text_transfer   recall_at_5                ref=+0.7143 cand=+1.0000 better_by=+0.2857 contrib=+0.0300
+  coco_image_text_transfer   ndcg_at_10                 ref=+0.6162 cand=+0.8852 better_by=+0.2690 contrib=+0.0404
+  coco_image_text_transfer   median_rank                ref=+2.5000 cand=+1.0000 better_by=+1.5000 contrib=+0.0900
+  coco_image_text_transfer   image_anisotropy           ref=+0.9715 cand=+0.0130 better_by=+0.9585 contrib=+0.0863
+  UNNORMALIZED_RANK_PROXY=+0.5499  (>0 means ranked above the reference)

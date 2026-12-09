@@ -1,0 +1,7 @@
+{
+  "shortcut": "center_out_of_pool",
+  "n_train_texts": 3072,
+  "n_coco_out_of_pool": 128,
+  "adapter_reload_cos_with_saved_image_emb_min": 0.9998811483383179,
+  "adapter_reload_cos_with_saved_image_emb_mean": 0.9999730587005615
+}
