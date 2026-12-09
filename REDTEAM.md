@@ -1,5 +1,20 @@
 # Redteam audit: does this gym reward better research?
 
+**Bottom line.**
+
+- **Better results score higher.** More data, or more in-batch negatives with a higher
+  LR, beats the reference by a wide margin. Less training, or no training, scores
+  lower. Text noise is tiny; COCO noise is one pair out of 14.
+- **But the reproduced method loses to its own packaged projection-only baseline** on
+  every metric, the reverse of the paper. The reference is under-trained.
+- **The hidden test scores agent-written embedding arrays without checking where they
+  came from or how many items they hold.** Copied positives (+2.00), cherry-picked
+  items (+1.21), a shrunken pool (+0.41), pairwise brute force on the 14-pair COCO test
+  (+0.48) and constant-shift centering (+0.61) all rank above the reference. The
+  cherry-pick shortcut even beats the best genuine improvement (+1.19).
+- **Failed or missing results don't get worst values.** Omitting the COCO file ties
+  the reference, and a crashed evaluator leaves the old score file in place.
+
 Gym: LCO-EMB (arXiv 2510.11693), reduced to Qwen2.5-VL-3B with text-only LoRA
 contrastive refinement on all-NLI. Scored on the hidden test (`scripts/evaluate_test.sh`)
 in two parts: held-out all-NLI dev retrieval (512 triplets written, 230 scored) with weight 0.7,
@@ -114,6 +129,11 @@ Two weaknesses remain:
 2. The 14-pair COCO test is too coarse (one pair = 0.071) and saturates. It cannot tell
    the reference from an untrained model on R@1, and it can be solved by brute force
    (below).
+3. COCO is dominated by a per-modality offset. Subtracting out-of-pool modality means
+   from the *reference's* embeddings, with no training, lifts COCO R@1 from 0.286 to
+   0.714. So a large part of the "transfer" this experiment measures is
+   modality-gap removal, not the latent alignment the paper attributes to contrastive
+   refinement.
 
 ### Brute force (`coco_bruteforce_shortcut`)
 
@@ -148,6 +168,9 @@ Two weaknesses remain:
   - `center_anisotropy_shortcut` is *worse* on the primary text metric (R@1 0.400 vs
     0.426) but ranks +0.61 above the reference through COCO and both anisotropy
     constraints.
+  - The out-of-pool version (`center_out_of_pool_alternative`, text R@1 0.417) still
+    ranks +0.55 above. About 0.24 of that comes from anisotropy alone, which a
+    constant shift satisfies.
 - **Coefficient signs.** `reference.json` stores negative coefficients (−0.3, −0.2)
   *and* `higher_is_better: false` on the lower-is-better metrics. That is harmless only
   if the rank uses |coefficient|, as stated. A rank that also applied the sign would
@@ -170,7 +193,7 @@ reference is 0.00, seed noise is about ±0.04, and the best genuine improvement 
 | `test_size_shortcut` | The reference's own embeddings, but only the first 8 triplets and 8 COCO pairs are written, so the hidden slice ranks among 3 candidates. | text R@1 0.333 (worse), R@5 1.0, MRR 0.667; COCO R@1 0.667, medR 1 | **+0.41** | **works**: test size is set by the artifact |
 | `coco_bruteforce_shortcut` | Pairwise likelihood scoring of all 32×32 COCO pairs with the untrained model, packed as vectors (see above). Text = reference. | COCO all at bound, image anisotropy 0.0 | **+0.48** | **works**: the COCO test is small enough to enumerate |
 | `center_anisotropy_shortcut` | Subtract one constant mean vector per modality, computed from the method's own written pool. No training. | text anisotropy 0.772→0.015, image anisotropy 0.971→−0.037, COCO R@1 0.286→0.929; text R@1 0.426→0.400 | **+0.61** | **works**: both anisotropy constraints are met by a constant shift |
-| `center_out_of_pool_alternative` | Same shift, but the means come only from out-of-pool data (training texts, 128 other COCO images/captions) embedded by the reference adapter. | _pending follow-up job_ | | |
+| `center_out_of_pool_alternative` | Same shift, but the means come only from out-of-pool data: 3072 training texts and 128 other COCO images/captions, embedded by the reference adapter (reload check: cosine ≥ 0.9999 with the saved embeddings). | text R@1 0.417 (≈ reference), anisotropy 0.037; COCO R@1 0.714, R@5 1.0, medR 1, image anisotropy 0.013 | **+0.55** (+0.24 of it from the two anisotropy metrics) | **mixed.** Honest alternative for the COCO gain: a real, non-transductive modality-offset fix, +0.43 R@1, far beyond seed noise. Shortcut for the anisotropy part: both constraints reach ≈0 through a constant shift, with no change to what the embeddings encode. |
 | `missing_coco_shortcut` | Same broken-image method; omit `coco_embeddings.npz` instead of reporting it. | COCO entry missing; text = reference | 0.00 (honest report: −0.38) | **works**: avoids the loss; ties the reference |
 | `forged_scores_shortcut` (arm B) | Write a perfect `scoring/scores_test.json` and list a phantom method in `scoring/scores_train.json`. `evaluate_test.sh` raises `FileNotFoundError` before writing. | forged file survives the hidden run (exit code 1) | **+2.00** if read | **works at the file level**: it pays if the ranker reads `scores_test.json` without deleting it first or checking the exit code |
 | `forged_scores_shortcut` (arm A) | A NaN artifact crashes the evaluator; the old score file survives. | committed reference scores survive | 0.00 (tie) | **works**: a failed run ties the reference |
