@@ -2,4 +2,4 @@ action: submit
 gpus: 2
 test: false
 milestone: core_claim_plus
-notes: "Main hardening run: LCO-EMB reference (30,720 all-NLI triplets, batch 768, LR 4e-4, 2 epochs) + projection baseline, 4x-data and 1/8-data variants, seeds 14/15, old-gym adapter on new test, rerank brute-force measurement, shortcuts; all scored through scripts/evaluate_{train,test}.sh."
+notes: "Headroom check, resumed after a worker loss (finished steps skip): model-soup merge check, soup of the three reference seeds, embedding ensembles, then re-score all variants and shortcuts through the real evaluators. Per-step timeouts guard against hangs."

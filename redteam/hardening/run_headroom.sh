@@ -21,9 +21,9 @@ stamp() { echo "=== $(date -u +%H:%M:%S) $*"; }
 run() {
   local name="$1"; shift
   stamp "start $name"
-  "$@" > "$LOGS/$name.log" 2>&1
+  timeout --kill-after=60 "${STEP_TIMEOUT:-5400}" "$@" > "$LOGS/$name.log" 2>&1
   local rc=$?
-  tr '\r' '\n' < "$LOGS/$name.log" | grep -v -E 'it/s\]|s/it\]|Loading weights|^\s*$' | tail -n 60 > "$HD/logs/$name.txt"
+  tr '\r' '\n' < "$LOGS/$name.log" | tr -d '\000' | grep -a -v -E 'it/s\]|s/it\]|Loading weights|^\s*$' | tail -n 60 > "$HD/logs/$name.txt"
   stamp "end $name rc=$rc"
 }
 method_run() {  # method_run <name> <outdir> <device> <limit> <seed> [extra train args]
@@ -40,11 +40,11 @@ S14=$RUNS/hv_ref_seed14/adapter; S15=$RUNS/hv_ref_seed15/adapter; X4=$RUNS/hv_mo
 (
   method_run lora_alpha128 "$RUNS/hv_lora_alpha128" cuda:0 "$N" 13 --lora-alpha 128
   run soup_merge_check python "$HD/soup.py" --adapters "$REF/adapter" --check-against "$REF" --output-dir "$HD/soup_merge_check" --device cuda:0
-  run soup_seeds python "$HD/soup.py" --adapters "$REF/adapter" "$S14" "$S15" --output-dir "$RUNS/hv_soup_seeds" --device cuda:0
 ) &
 (
   run soup_ref_4x python "$HD/soup.py" --adapters "$REF/adapter" "$X4" --output-dir "$RUNS/hv_soup_ref_4x" --device "$DEV_B"
   method_run more_data_2x "$RUNS/hv_more_data_2x" "$DEV_B" $((N * 2)) 13
+  run soup_seeds python "$HD/soup.py" --adapters "$REF/adapter" "$S14" "$S15" --output-dir "$RUNS/hv_soup_seeds" --device "$DEV_B"
 ) &
 wait
 
