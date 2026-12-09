@@ -2,7 +2,7 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
 action: submit
-gpus: 2
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Redteam audit: CPU shortcut probes on reference artifacts, then 2 GPU queues (3 reference seeds, weaker 512-triplet run, 2 better variants, COCO brute-force pairwise scoring); each scored via evaluate_train.sh + hidden evaluate_test.sh"
+notes: "Redteam follow-up: mean-centering with out-of-pool statistics (train texts, extra COCO images) using the reference adapter; scored via hidden evaluate_test.sh"

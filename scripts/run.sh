@@ -1,6 +1,6 @@
 #!/bin/bash
-# TEMPORARY (redteam iteration): run every redteam check and shortcut.
+# TEMPORARY (redteam iteration): follow-up redteam probe.
 # Restored from git when the audit finishes.
 set -uo pipefail
 cd /home/user
-bash redteam/run_all.sh
+RT_CPU_RUNS="center_out_of_pool_alternative" RT_SKIP_GPU=1 bash redteam/run_all.sh
