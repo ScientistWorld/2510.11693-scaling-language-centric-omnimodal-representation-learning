@@ -2,31 +2,35 @@
 
 ## Research Problem
 
-This benchmark studies whether a multimodal generative model can be converted
-into a strong embedding model without discarding its existing modality
-interfaces. The target behavior is improved semantic retrieval while retaining
-cross-modal compatibility.
+Turn a fixed multimodal generative model into a strong embedding model with
+language-only training data, so that the gain shows up in text retrieval and
+also carries over to image-text retrieval.
 
-## Core Contribution
+## Core Contribution Sought
 
-The contribution area is improving embeddings produced by a fixed multimodal
-generative model. Improvements should operate on representation extraction,
-training or calibration under the provided data budget, and compatibility with
-the existing multimodal input pathways.
+Better embeddings from the fixed backbone under the language-only data rule.
+Progress means higher held-out scores in both experiments. Image-text
+retrieval carries the larger weight, because cross-modal transfer is the point
+of the problem.
 
 ## Approach Scope
 
-Scientists may modify pooling, sampling, optimization, normalization, and other
-representation-learning choices inside the same fixed-model setting. The
-multimodal input pathways should remain available so that cross-modal transfer
-remains part of the problem.
+In scope: anything that changes how the backbone is adapted or how embeddings
+are extracted. Examples:
+- adaptation method and capacity;
+- loss and negatives;
+- data selection and use of the allowed triplets;
+- optimisation and schedules;
+- prompts and pooling;
+- merging or averaging your own trained models;
+- fixed post-hoc transforms estimated on training data.
 
 ## Out of Bounds
 
-- Replacing the backbone with an embedding-specialized model such as CLIP,
-  SigLIP, E5, or BGE as the main system.
-- Switching to a substantially larger backbone to win through scale.
-- Training on additional labeled retrieval or caption corpora not provided in
-  this workspace.
-- Changing the evaluation code to call the method directly or to score hidden
-  implementation-specific state.
+- Replacing the backbone, or adding another pretrained encoder (CLIP, SigLIP,
+  E5, BGE, ...) to the system.
+- Training or calibrating on image-caption pairs, the all-NLI dev/test splits,
+  or the public pairings of evaluation items.
+- Embeddings that depend on other items of an evaluation pool: pool-statistic
+  normalisation, re-ranking, cross-scoring, row copying.
+- Editing `eval/`, the evaluation manifests or the answer keys.

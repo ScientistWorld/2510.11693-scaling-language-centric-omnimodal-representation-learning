@@ -1,5 +1,5 @@
 action: submit
-gpus: 2
+gpus: 1
 test: false
-milestone: core_claim_plus
-notes: "Headroom check, resumed after a worker loss (finished steps skip): model-soup merge check, soup of the three reference seeds, embedding ensembles, then re-score all variants and shortcuts through the real evaluators. Per-step timeouts guard against hangs."
+milestone: secondary_claims
+notes: "Final check: run scripts/reproduce.sh end to end (finished stages skip; rewrites scores from reference + baselines), then a paired per-item bootstrap of every variant/baseline vs the reference on the test and train pools (CPU)."

@@ -1,8 +1,18 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: secondary_claims**
 
 ## Progress Log
+
+### [2026-12-09] - secondary_claims (hardening iteration)
+- Reference retrained with the paper's settings: batch 768 (exact, GradCache), LR 4e-4 cosine, 2 epochs, LoRA r64/α16 on decoder linears only, τ 0.03, official "Summarize ... in one word:" prompts; 30,720 all-NLI train triplets (paper ~276k, scaled for budget).
+- Core claim (held-out test): text-only refinement transfers to images. COCO 5k t2i R@1 goes 0.255 (base) → 0.458 (reference); NLI R@1 goes 0.551 → 0.726. Seed spread ≤ 0.004.
+- Secondary claims reproduced:
+  - LoRA beats projection-only adaptation on every metric (paper Tab. 3): projection NLI R@1 0.608, t2i R@1 0.329.
+  - Text-only training lowers anisotropy in every modality: text 0.82 → 0.40, images 0.81 → 0.49.
+  - Weight averaging of adapted models (paper Tab. 2 "Ens") helps: +0.020 NLI R@1, +0.010 t2i R@1.
+- Not reproduced: full fine-tuning comparison, backbone scaling, MIEB, audio/video.
+- Evaluator rebuilt: evaluator-owned shuffled pools with a hidden answer key; failed runs score 0.0 everywhere; every method under outputs/ is scored. See HARDENING.md.
 
 ### [2026-05-31 12:05] - core_claim_plus
 - Completed final verification without lowering the inherited milestone.

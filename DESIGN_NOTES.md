@@ -1,5 +1,7 @@
 # Design Notes
 
+> **Superseded (2026-12-09):** describes the previous evaluator and reference (score_slice.py, 4,096-triplet reference). The current design is documented in HARDENING.md, briefing/evaluation.md and scoring/.
+
 ## Checks performed
 
 - Read `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` side by side. The train script calls `eval/train/score_slice.py` and writes `scoring/scores_train.json`; the test script calls `eval/test/score_slice.py` and writes `scoring/scores_test.json`.

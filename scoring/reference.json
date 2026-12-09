@@ -1,9 +1,9 @@
 {
-  "_note": "Gym-scale setting: Qwen2.5-VL-3B-Instruct, text-only contrastive refinement on a 30,720-triplet all-NLI subset (paper: ~276k triplets), scored on held-out all-NLI test retrieval and COCO val2017 5k image-text retrieval instead of MIEB. The paper's own numbers (MIEB-Sub18 / MIEB-Lite) are not on this scale and are kept unchanged under _paper_reported_numbers. The 'results' blocks hold this gym's reference runs on the held-out test pools.",
+  "_note": "Gym-scale setting: Qwen2.5-VL-3B-Instruct, text-only contrastive refinement on a 30,720-triplet all-NLI subset (paper: ~276k triplets), scored on held-out all-NLI test retrieval and COCO val2017 5k image-text retrieval instead of MIEB. The paper's own numbers (MIEB-Sub18 / MIEB-Lite) are not on this scale and are kept unchanged under _paper_reported_numbers. The 'results' blocks hold this gym's reference runs on the held-out test pools. Reference seed spread (seeds 13/14/15) on the test pools is at most 0.004 on every metric.",
   "experiments": {
     "all_nli_text_retrieval": {
       "description": "Held-out all-NLI test split: each premise retrieves its entailed hypothesis from the pool of all hypotheses (entailed and contradicting, ~13k candidates); hard-negative accuracy checks entailment vs contradiction for the same premise.",
-      "notes": "In-domain measure of what text-only contrastive refinement optimizes. Scaled-down setting; no paper table reports these numbers.",
+      "notes": "In-domain measure of what text-only contrastive refinement optimizes. Scaled-down setting; no paper table reports these numbers. Results: lco_emb_text_lora = proposed: paper's method (LCO-EMB text-only LoRA contrastive refinement) at gym scale, seed 13; linear_projection_text = baseline: paper Table 3 projection-only strategy (frozen backbone + one linear map trained on the same triplets); qwen2_5_vl_base = baseline: unadapted Qwen2.5-VL-3B-Instruct, same prompts and last-token pooling.",
       "weight": 0.4,
       "primary_metric": "recall_at_1",
       "metrics": {
@@ -23,11 +23,30 @@
           "description": "Fraction of (premise, entailed, contradicting) triplets where the entailed hypothesis is strictly closer to the premise."
         }
       },
-      "results": {}
+      "results": {
+        "lco_emb_text_lora": {
+          "type": "proposed",
+          "hard_negative_accuracy": 0.9576,
+          "mrr": 0.7932,
+          "recall_at_1": 0.726
+        },
+        "linear_projection_text": {
+          "type": "baseline",
+          "hard_negative_accuracy": 0.9229,
+          "mrr": 0.6898,
+          "recall_at_1": 0.6083
+        },
+        "qwen2_5_vl_base": {
+          "type": "baseline",
+          "hard_negative_accuracy": 0.8753,
+          "mrr": 0.6241,
+          "recall_at_1": 0.5506
+        }
+      }
     },
     "coco_image_text_retrieval": {
       "description": "COCO val2017 5k-image retrieval (25k captions): caption-to-image and image-to-caption retrieval with a frozen-modality-interface embedding model, measuring whether text-side refinement transfers to (and does not break) image-text matching.",
-      "notes": "The paper's central claim is that text-only contrastive refinement transfers to non-text modalities (MIEB retrieval/STS/document tasks); this is the gym's scaled image-text check. No paper table reports these numbers.",
+      "notes": "The paper's central claim is that text-only contrastive refinement transfers to non-text modalities (MIEB retrieval/STS/document tasks); this is the gym's scaled image-text check. No paper table reports these numbers. Results: lco_emb_text_lora = proposed: paper's method (LCO-EMB text-only LoRA contrastive refinement) at gym scale, seed 13; linear_projection_text = baseline: paper Table 3 projection-only strategy (frozen backbone + one linear map trained on the same triplets); qwen2_5_vl_base = baseline: unadapted Qwen2.5-VL-3B-Instruct, same prompts and last-token pooling.",
       "weight": 0.6,
       "primary_metric": "t2i_recall_at_1",
       "metrics": {
@@ -47,7 +66,26 @@
           "description": "Fraction of images whose best-ranked caption (of 25000) is one of its own five captions."
         }
       },
-      "results": {}
+      "results": {
+        "lco_emb_text_lora": {
+          "type": "proposed",
+          "i2t_recall_at_1": 0.577,
+          "t2i_recall_at_1": 0.458,
+          "t2i_recall_at_5": 0.713
+        },
+        "linear_projection_text": {
+          "type": "baseline",
+          "i2t_recall_at_1": 0.4102,
+          "t2i_recall_at_1": 0.3286,
+          "t2i_recall_at_5": 0.5809
+        },
+        "qwen2_5_vl_base": {
+          "type": "baseline",
+          "i2t_recall_at_1": 0.3552,
+          "t2i_recall_at_1": 0.2552,
+          "t2i_recall_at_5": 0.4796
+        }
+      }
     }
   },
   "_paper_reported_numbers": {

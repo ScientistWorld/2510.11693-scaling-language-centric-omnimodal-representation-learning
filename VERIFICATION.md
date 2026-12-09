@@ -1,5 +1,7 @@
 # Verification Report
 
+> **Superseded (2026-12-09):** describes the previous evaluator and reference (score_slice.py, 4,096-triplet reference). The current design is documented in HARDENING.md, briefing/evaluation.md and scoring/.
+
 ## Initial Assessment
 
 The workspace already contained validated `core_claim_plus` artifacts for the
