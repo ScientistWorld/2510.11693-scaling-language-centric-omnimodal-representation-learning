@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Redteam audit done (REDTEAM.md): scores follow quality (better variants +0.9/+1.2, weaker -0.14/-0.20, seed spread ~0.06), but the reference loses to its projection baseline, and artifact-based scoring is gameable (copied positives, cherry-picked/shrunken pools, COCO brute force, centering, omitted/failed entries)."
+notes: ""
