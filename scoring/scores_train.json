@@ -1,5 +1,17 @@
 {
   "_diagnostics_unscored": {
+    "lco_emb_text_lora": {
+      "coco_captions_anisotropy": 0.504415253853639,
+      "coco_images_anisotropy": 0.4935312716209999,
+      "nli_candidates_anisotropy": 0.4133257071782564,
+      "nli_queries_anisotropy": 0.40081004987207974
+    },
+    "linear_projection_text": {
+      "coco_captions_anisotropy": 0.5188472322848049,
+      "coco_images_anisotropy": 0.5164734557691839,
+      "nli_candidates_anisotropy": 0.45200855391725986,
+      "nli_queries_anisotropy": 0.43865314809173384
+    },
     "qwen2_5_vl_base": {
       "coco_captions_anisotropy": 0.8340107202519337,
       "coco_images_anisotropy": 0.8133791952337558,
@@ -21,6 +33,14 @@
     "slice": "train"
   },
   "_status": {
+    "lco_emb_text_lora": {
+      "errors": [],
+      "valid": true
+    },
+    "linear_projection_text": {
+      "errors": [],
+      "valid": true
+    },
     "qwen2_5_vl_base": {
       "errors": [],
       "valid": true
@@ -29,6 +49,16 @@
   "experiments": {
     "all_nli_text_retrieval": {
       "results": {
+        "lco_emb_text_lora": {
+          "hard_negative_accuracy": 0.9520912547528517,
+          "mrr": 0.7904184770961888,
+          "recall_at_1": 0.7206732403944237
+        },
+        "linear_projection_text": {
+          "hard_negative_accuracy": 0.9172623574144486,
+          "mrr": 0.682741406090933,
+          "recall_at_1": 0.5991159469568174
+        },
         "qwen2_5_vl_base": {
           "hard_negative_accuracy": 0.8719391634980989,
           "mrr": 0.6103275314746611,
@@ -38,6 +68,16 @@
     },
     "coco_image_text_retrieval": {
       "results": {
+        "lco_emb_text_lora": {
+          "i2t_recall_at_1": 0.5666,
+          "t2i_recall_at_1": 0.45472,
+          "t2i_recall_at_5": 0.70992
+        },
+        "linear_projection_text": {
+          "i2t_recall_at_1": 0.3962,
+          "t2i_recall_at_1": 0.3304,
+          "t2i_recall_at_5": 0.5786
+        },
         "qwen2_5_vl_base": {
           "i2t_recall_at_1": 0.3422,
           "t2i_recall_at_1": 0.24964,

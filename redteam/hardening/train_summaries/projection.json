@@ -1,0 +1,26 @@
+{
+  "updates": 80,
+  "loss_first": 4.438701629638672,
+  "loss_last": 1.7431703805923462,
+  "train_triplets": 30720,
+  "args": {
+    "model": "data/downloads/qwen2.5-vl-3b-instruct",
+    "train_triplets": "data/downloads/all-nli/triplet/train-00000-of-00001.parquet",
+    "limit_train": 30720,
+    "data_seed": 13,
+    "seed": 13,
+    "epochs": 2,
+    "batch_size": 768,
+    "lr": 0.001,
+    "warmup_ratio": 0.05,
+    "temperature": 0.03,
+    "max_text_tokens": 256,
+    "base_dir": "outputs/qwen2_5_vl_base",
+    "output_dir": "outputs/linear_projection_text",
+    "splits": [
+      "train",
+      "test"
+    ],
+    "device": "cuda:0"
+  }
+}

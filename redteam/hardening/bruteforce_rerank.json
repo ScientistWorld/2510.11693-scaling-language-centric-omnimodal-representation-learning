@@ -1,0 +1,14 @@
+{
+  "n_captions": 500,
+  "top_k": 20,
+  "source": "outputs/lco_emb_text_lora",
+  "embedding_t2i_r1_on_sample": 0.426,
+  "rerank_t2i_r1_on_sample": 0.532,
+  "gold_in_top_k": 0.87,
+  "pairs_scored": 10000,
+  "seconds": 969.4379916191101,
+  "pairs_per_second": 10.315254906916188,
+  "full_enumeration_pairs": 125000000,
+  "full_enumeration_gpu_hours_at_this_rate": 3366.1041375663544,
+  "rerank_all_captions_gpu_hours_at_this_rate": 13.464416550265419
+}

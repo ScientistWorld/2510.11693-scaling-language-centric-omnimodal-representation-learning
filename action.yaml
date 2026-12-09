@@ -1,5 +1,5 @@
 action: submit
-gpus: 1
-test: true
+gpus: 2
+test: false
 milestone: core_claim_plus
-notes: "Smoke test of the hardened pipeline: build eval pools, scorer sanity on synthetic artifacts, 2-step batch-768 LoRA training (throughput/memory), base-model pool embeddings."
+notes: "Main hardening run: LCO-EMB reference (30,720 all-NLI triplets, batch 768, LR 4e-4, 2 epochs) + projection baseline, 4x-data and 1/8-data variants, seeds 14/15, old-gym adapter on new test, rerank brute-force measurement, shortcuts; all scored through scripts/evaluate_{train,test}.sh."

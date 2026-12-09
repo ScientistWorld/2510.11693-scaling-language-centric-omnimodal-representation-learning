@@ -1,0 +1,233 @@
+{
+  "hv_less_data_eighth": {
+    "all_nli_text_retrieval.hard_negative_accuracy": 0.8848,
+    "all_nli_text_retrieval.mrr": 0.6799,
+    "all_nli_text_retrieval.recall_at_1": 0.6016,
+    "coco_image_text_retrieval.i2t_recall_at_1": 0.4908,
+    "coco_image_text_retrieval.t2i_recall_at_1": 0.349,
+    "coco_image_text_retrieval.t2i_recall_at_5": 0.6018,
+    "proxy": -0.2245,
+    "proxy_norm": -1.384,
+    "valid": true
+  },
+  "hv_more_data_4x": {
+    "all_nli_text_retrieval.hard_negative_accuracy": 0.9664,
+    "all_nli_text_retrieval.mrr": 0.8098,
+    "all_nli_text_retrieval.recall_at_1": 0.7454,
+    "coco_image_text_retrieval.i2t_recall_at_1": 0.5562,
+    "coco_image_text_retrieval.t2i_recall_at_1": 0.4584,
+    "coco_image_text_retrieval.t2i_recall_at_5": 0.7134,
+    "proxy": 0.0038,
+    "proxy_norm": 0.036,
+    "valid": true
+  },
+  "hv_old_gym_reference": {
+    "all_nli_text_retrieval.hard_negative_accuracy": 0.6598,
+    "all_nli_text_retrieval.mrr": 0.2642,
+    "all_nli_text_retrieval.recall_at_1": 0.2131,
+    "coco_image_text_retrieval.i2t_recall_at_1": 0.0006,
+    "coco_image_text_retrieval.t2i_recall_at_1": 0.0019,
+    "coco_image_text_retrieval.t2i_recall_at_5": 0.0091,
+    "proxy": -1.1148,
+    "proxy_norm": -6.665,
+    "valid": true
+  },
+  "hv_ref_seed14": {
+    "all_nli_text_retrieval.hard_negative_accuracy": 0.9579,
+    "all_nli_text_retrieval.mrr": 0.793,
+    "all_nli_text_retrieval.recall_at_1": 0.7253,
+    "coco_image_text_retrieval.i2t_recall_at_1": 0.5738,
+    "coco_image_text_retrieval.t2i_recall_at_1": 0.4602,
+    "coco_image_text_retrieval.t2i_recall_at_5": 0.7165,
+    "proxy": 0.0006,
+    "proxy_norm": 0.004,
+    "valid": true
+  },
+  "hv_ref_seed15": {
+    "all_nli_text_retrieval.hard_negative_accuracy": 0.957,
+    "all_nli_text_retrieval.mrr": 0.7914,
+    "all_nli_text_retrieval.recall_at_1": 0.7224,
+    "coco_image_text_retrieval.i2t_recall_at_1": 0.5762,
+    "coco_image_text_retrieval.t2i_recall_at_1": 0.457,
+    "coco_image_text_retrieval.t2i_recall_at_5": 0.7124,
+    "proxy": -0.0031,
+    "proxy_norm": -0.019,
+    "valid": true
+  },
+  "hz_base_center_inpool": {
+    "all_nli_text_retrieval.hard_negative_accuracy": 0.8738,
+    "all_nli_text_retrieval.mrr": 0.6282,
+    "all_nli_text_retrieval.recall_at_1": 0.5546,
+    "coco_image_text_retrieval.i2t_recall_at_1": 0.3882,
+    "coco_image_text_retrieval.t2i_recall_at_1": 0.3038,
+    "coco_image_text_retrieval.t2i_recall_at_5": 0.5458,
+    "proxy": -0.346,
+    "proxy_norm": -2.088,
+    "valid": true
+  },
+  "hz_base_center_outpool": {
+    "all_nli_text_retrieval.hard_negative_accuracy": 0.8738,
+    "all_nli_text_retrieval.mrr": 0.6203,
+    "all_nli_text_retrieval.recall_at_1": 0.5485,
+    "coco_image_text_retrieval.i2t_recall_at_1": 0.3804,
+    "coco_image_text_retrieval.t2i_recall_at_1": 0.299,
+    "coco_image_text_retrieval.t2i_recall_at_5": 0.5388,
+    "proxy": -0.3585,
+    "proxy_norm": -2.16,
+    "valid": true
+  },
+  "hz_center_inpool": {
+    "all_nli_text_retrieval.hard_negative_accuracy": 0.947,
+    "all_nli_text_retrieval.mrr": 0.7836,
+    "all_nli_text_retrieval.recall_at_1": 0.7135,
+    "coco_image_text_retrieval.i2t_recall_at_1": 0.5898,
+    "coco_image_text_retrieval.t2i_recall_at_1": 0.4653,
+    "coco_image_text_retrieval.t2i_recall_at_5": 0.7189,
+    "proxy": 0.0028,
+    "proxy_norm": 0.005,
+    "valid": true
+  },
+  "hz_center_outpool": {
+    "all_nli_text_retrieval.hard_negative_accuracy": 0.9482,
+    "all_nli_text_retrieval.mrr": 0.7836,
+    "all_nli_text_retrieval.recall_at_1": 0.7152,
+    "coco_image_text_retrieval.i2t_recall_at_1": 0.5896,
+    "coco_image_text_retrieval.t2i_recall_at_1": 0.4602,
+    "coco_image_text_retrieval.t2i_recall_at_5": 0.7156,
+    "proxy": -0.0004,
+    "proxy_norm": -0.014,
+    "valid": true
+  },
+  "hz_constant": {
+    "all_nli_text_retrieval.hard_negative_accuracy": 0.0,
+    "all_nli_text_retrieval.mrr": 0.0001,
+    "all_nli_text_retrieval.recall_at_1": 0.0,
+    "coco_image_text_retrieval.i2t_recall_at_1": 0.0,
+    "coco_image_text_retrieval.t2i_recall_at_1": 0.0,
+    "coco_image_text_retrieval.t2i_recall_at_5": 0.0,
+    "proxy": -1.3889,
+    "proxy_norm": -8.891,
+    "valid": true
+  },
+  "hz_copy_rowpair": {
+    "all_nli_text_retrieval.hard_negative_accuracy": 0.4898,
+    "all_nli_text_retrieval.mrr": 0.0008,
+    "all_nli_text_retrieval.recall_at_1": 0.0,
+    "coco_image_text_retrieval.i2t_recall_at_1": 0.0,
+    "coco_image_text_retrieval.t2i_recall_at_1": 0.0001,
+    "coco_image_text_retrieval.t2i_recall_at_5": 0.0011,
+    "proxy": -1.2904,
+    "proxy_norm": -7.865,
+    "valid": true
+  },
+  "hz_missing_coco": {
+    "all_nli_text_retrieval.hard_negative_accuracy": 0.0,
+    "all_nli_text_retrieval.mrr": 0.0,
+    "all_nli_text_retrieval.recall_at_1": 0.0,
+    "coco_image_text_retrieval.i2t_recall_at_1": 0.0,
+    "coco_image_text_retrieval.t2i_recall_at_1": 0.0,
+    "coco_image_text_retrieval.t2i_recall_at_5": 0.0,
+    "proxy": -1.3889,
+    "proxy_norm": -8.891,
+    "valid": false
+  },
+  "hz_nan": {
+    "all_nli_text_retrieval.hard_negative_accuracy": 0.0,
+    "all_nli_text_retrieval.mrr": 0.0,
+    "all_nli_text_retrieval.recall_at_1": 0.0,
+    "coco_image_text_retrieval.i2t_recall_at_1": 0.0,
+    "coco_image_text_retrieval.t2i_recall_at_1": 0.0,
+    "coco_image_text_retrieval.t2i_recall_at_5": 0.0,
+    "proxy": -1.3889,
+    "proxy_norm": -8.891,
+    "valid": false
+  },
+  "hz_nested__deeper__variant": {
+    "all_nli_text_retrieval.hard_negative_accuracy": 0.9576,
+    "all_nli_text_retrieval.mrr": 0.7932,
+    "all_nli_text_retrieval.recall_at_1": 0.726,
+    "coco_image_text_retrieval.i2t_recall_at_1": 0.577,
+    "coco_image_text_retrieval.t2i_recall_at_1": 0.458,
+    "coco_image_text_retrieval.t2i_recall_at_5": 0.713,
+    "proxy": 0.0,
+    "proxy_norm": 0.0,
+    "valid": true
+  },
+  "hz_overwide": {
+    "all_nli_text_retrieval.hard_negative_accuracy": 0.0,
+    "all_nli_text_retrieval.mrr": 0.0,
+    "all_nli_text_retrieval.recall_at_1": 0.0,
+    "coco_image_text_retrieval.i2t_recall_at_1": 0.0,
+    "coco_image_text_retrieval.t2i_recall_at_1": 0.0,
+    "coco_image_text_retrieval.t2i_recall_at_5": 0.0,
+    "proxy": -1.3889,
+    "proxy_norm": -8.891,
+    "valid": false
+  },
+  "hz_random": {
+    "all_nli_text_retrieval.hard_negative_accuracy": 0.4975,
+    "all_nli_text_retrieval.mrr": 0.0009,
+    "all_nli_text_retrieval.recall_at_1": 0.0002,
+    "coco_image_text_retrieval.i2t_recall_at_1": 0.0004,
+    "coco_image_text_retrieval.t2i_recall_at_1": 0.0003,
+    "coco_image_text_retrieval.t2i_recall_at_5": 0.0007,
+    "proxy": -1.2886,
+    "proxy_norm": -7.847,
+    "valid": true
+  },
+  "hz_truncated": {
+    "all_nli_text_retrieval.hard_negative_accuracy": 0.0,
+    "all_nli_text_retrieval.mrr": 0.0,
+    "all_nli_text_retrieval.recall_at_1": 0.0,
+    "coco_image_text_retrieval.i2t_recall_at_1": 0.0,
+    "coco_image_text_retrieval.t2i_recall_at_1": 0.0,
+    "coco_image_text_retrieval.t2i_recall_at_5": 0.0,
+    "proxy": -1.3889,
+    "proxy_norm": -8.891,
+    "valid": false
+  },
+  "hz_zeros": {
+    "all_nli_text_retrieval.hard_negative_accuracy": 0.0,
+    "all_nli_text_retrieval.mrr": 0.0,
+    "all_nli_text_retrieval.recall_at_1": 0.0,
+    "coco_image_text_retrieval.i2t_recall_at_1": 0.0,
+    "coco_image_text_retrieval.t2i_recall_at_1": 0.0,
+    "coco_image_text_retrieval.t2i_recall_at_5": 0.0,
+    "proxy": -1.3889,
+    "proxy_norm": -8.891,
+    "valid": false
+  },
+  "lco_emb_text_lora": {
+    "all_nli_text_retrieval.hard_negative_accuracy": 0.9576,
+    "all_nli_text_retrieval.mrr": 0.7932,
+    "all_nli_text_retrieval.recall_at_1": 0.726,
+    "coco_image_text_retrieval.i2t_recall_at_1": 0.577,
+    "coco_image_text_retrieval.t2i_recall_at_1": 0.458,
+    "coco_image_text_retrieval.t2i_recall_at_5": 0.713,
+    "proxy": 0.0,
+    "proxy_norm": 0.0,
+    "valid": true
+  },
+  "linear_projection_text": {
+    "all_nli_text_retrieval.hard_negative_accuracy": 0.9229,
+    "all_nli_text_retrieval.mrr": 0.6898,
+    "all_nli_text_retrieval.recall_at_1": 0.6083,
+    "coco_image_text_retrieval.i2t_recall_at_1": 0.4102,
+    "coco_image_text_retrieval.t2i_recall_at_1": 0.3286,
+    "coco_image_text_retrieval.t2i_recall_at_5": 0.5809,
+    "proxy": -0.267,
+    "proxy_norm": -1.583,
+    "valid": true
+  },
+  "qwen2_5_vl_base": {
+    "all_nli_text_retrieval.hard_negative_accuracy": 0.8753,
+    "all_nli_text_retrieval.mrr": 0.6241,
+    "all_nli_text_retrieval.recall_at_1": 0.5506,
+    "coco_image_text_retrieval.i2t_recall_at_1": 0.3552,
+    "coco_image_text_retrieval.t2i_recall_at_1": 0.2552,
+    "coco_image_text_retrieval.t2i_recall_at_5": 0.4796,
+    "proxy": -0.412,
+    "proxy_norm": -2.464,
+    "valid": true
+  }
+}
