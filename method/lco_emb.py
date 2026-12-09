@@ -159,12 +159,13 @@ def embed_images(model, processor, paths: list[str], device, batch_size: int = 1
 
     starts = list(range(0, len(paths), batch_size))
     chunks = []
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        pending = [pool.submit(prepare, s) for s in starts[:2]]
+    depth = 3
+    with ThreadPoolExecutor(max_workers=depth) as pool:
+        pending = [pool.submit(prepare, s) for s in starts[:depth]]
         for i, start in enumerate(starts):
             batch = pending.pop(0).result()
-            if i + 2 < len(starts):
-                pending.append(pool.submit(prepare, starts[i + 2]))
+            if i + depth < len(starts):
+                pending.append(pool.submit(prepare, starts[i + depth]))
             batch = {k: v.to(device) if hasattr(v, "to") else v for k, v in batch.items()}
             chunks.append(last_hidden(model, batch).cpu().numpy())
             if log_every and (i + 1) % log_every == 0:
