@@ -1,21 +1,15 @@
 #!/bin/bash
-# Run a baseline method from the paper.
+# Baselines from the paper's Table 3 on the same backbone and prompts:
+#   qwen2_5_vl_base         unadapted backbone (no training)
+#   linear_projection_text  frozen backbone + linear projection trained on the
+#                           same all-NLI triplets with the same recipe
 #
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
-#
-# Usage:
-#   bash scripts/baseline.sh <name>
+# Usage: bash scripts/baseline.sh   (DEVICE, LIMIT_TRAIN optional)
 
 set -euo pipefail
-
 cd /home/user
 
-python baseline/base_embeddings.py "$@"
-bash scripts/evaluate.sh
+DEVICE="${DEVICE:-cuda}"
+python baseline/base_embeddings.py --output-dir outputs/qwen2_5_vl_base --device "$DEVICE"
+python baseline/projection_adapter.py --limit-train "${LIMIT_TRAIN:-30720}" --base-dir outputs/qwen2_5_vl_base \
+  --output-dir outputs/linear_projection_text --device "$DEVICE"

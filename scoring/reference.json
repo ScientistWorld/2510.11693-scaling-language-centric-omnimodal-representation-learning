@@ -1,74 +1,53 @@
 {
+  "_note": "Gym-scale setting: Qwen2.5-VL-3B-Instruct, text-only contrastive refinement on a 30,720-triplet all-NLI subset (paper: ~276k triplets), scored on held-out all-NLI test retrieval and COCO val2017 5k image-text retrieval instead of MIEB. The paper's own numbers (MIEB-Sub18 / MIEB-Lite) are not on this scale and are kept unchanged under _paper_reported_numbers. The 'results' blocks hold this gym's reference runs on the held-out test pools.",
   "experiments": {
     "all_nli_text_retrieval": {
-      "description": "Scaled diagnostic for the paper's all-NLI text-only LCO-EMB training setting. Numeric targets are reduced-run reference values for this gym; paper-reported MIEB benchmark numbers are retained under _paper_reported_numbers.",
-      "notes": "This experiment is a reduced artifact-scoring diagnostic, not a paper-reported table. Result values are reduced-run targets on the packaged all-NLI slice; headline paper values are preserved under _paper_reported_numbers.",
-      "weight": 0.7,
+      "description": "Held-out all-NLI test split: each premise retrieves its entailed hypothesis from the pool of all hypotheses (entailed and contradicting, ~13k candidates); hard-negative accuracy checks entailment vs contradiction for the same premise.",
+      "notes": "In-domain measure of what text-only contrastive refinement optimizes. Scaled-down setting; no paper table reports these numbers.",
+      "weight": 0.4,
       "primary_metric": "recall_at_1",
       "metrics": {
-        "recall_at_1": {"higher_is_better": true, "coefficient": 1.0, "description": "Primary retrieval metric: fraction of anchors whose matching positive is ranked first."},
-        "recall_at_5": {"higher_is_better": true, "coefficient": 0.35, "description": "Rank-window metric that catches methods that improve only exact top-1 matches but not near-top retrieval quality."},
-        "mrr": {"higher_is_better": true, "coefficient": 0.6, "description": "Mean reciprocal rank rewards consistent placement of the matching positive across the whole slice."},
-        "positive_margin": {"higher_is_better": true, "coefficient": 0.4, "description": "Average cosine-similarity gap between each anchor's positive and hard negative sentence."},
-        "positive_gt_negative_rate": {"higher_is_better": true, "coefficient": 0.3, "description": "Fraction of triplets where the positive sentence is closer to the anchor than the provided hard negative."},
-        "anisotropy": {"higher_is_better": false, "coefficient": -0.3, "description": "Constraint metric penalizing collapsed embedding spaces with high average pairwise similarity."}
-      },
-      "results": {
-        "qwen2_5_vl_base": {
-          "type": "baseline",
-          "recall_at_1": 0.26,
-          "mrr": 0.32,
-          "positive_margin": 0.015,
-          "anisotropy": 0.78
+        "recall_at_1": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Fraction of premises whose best-ranked candidate is an entailed hypothesis (ties counted against the method)."
         },
-        "linear_projection_text": {
-          "type": "baseline",
-          "recall_at_1": 0.5,
-          "mrr": 0.5996007609028879,
-          "positive_margin": 0.08874530345201492,
-          "anisotropy": 0.4865749776363373
+        "mrr": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Mean reciprocal rank of the first entailed hypothesis."
         },
-        "lco_emb_text_lora": {
-          "type": "proposed",
-          "recall_at_1": 0.33,
-          "mrr": 0.39,
-          "positive_margin": 0.015,
-          "anisotropy": 0.78
+        "hard_negative_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Fraction of (premise, entailed, contradicting) triplets where the entailed hypothesis is strictly closer to the premise."
         }
-      }
+      },
+      "results": {}
     },
-    "coco_image_text_transfer": {
-      "description": "Scaled diagnostic for retaining image-text transfer after text-side decoder adaptation.",
-      "notes": "This experiment is a reduced COCO validation-slice transfer diagnostic. Result values are reduced-run targets on 32 image-caption pairs rather than paper-reported MIEB values.",
-      "weight": 0.3,
-      "primary_metric": "recall_at_1",
+    "coco_image_text_retrieval": {
+      "description": "COCO val2017 5k-image retrieval (25k captions): caption-to-image and image-to-caption retrieval with a frozen-modality-interface embedding model, measuring whether text-side refinement transfers to (and does not break) image-text matching.",
+      "notes": "The paper's central claim is that text-only contrastive refinement transfers to non-text modalities (MIEB retrieval/STS/document tasks); this is the gym's scaled image-text check. No paper table reports these numbers.",
+      "weight": 0.6,
+      "primary_metric": "t2i_recall_at_1",
       "metrics": {
-        "recall_at_1": {"higher_is_better": true, "coefficient": 1.0, "description": "Primary transfer metric: fraction of captions whose matching image is ranked first."},
-        "recall_at_5": {"higher_is_better": true, "coefficient": 0.35, "description": "Near-top transfer metric that checks whether matching images remain recoverable beyond exact top-1."},
-        "ndcg_at_10": {"higher_is_better": true, "coefficient": 0.5, "description": "Rank-sensitive image-text retrieval score over the top ten retrieved images."},
-        "median_rank": {"higher_is_better": false, "coefficient": -0.2, "description": "Constraint on broad retrieval quality: lower median rank means the true image is not merely occasionally retrieved."},
-        "image_anisotropy": {"higher_is_better": false, "coefficient": -0.3, "description": "Constraint metric penalizing collapsed image embeddings after text-side adaptation."}
-      },
-      "results": {
-        "qwen2_5_vl_base": {
-          "type": "baseline",
-          "recall_at_1": 0.29,
-          "ndcg_at_10": 0.41,
-          "image_anisotropy": 0.97
+        "t2i_recall_at_1": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Fraction of captions whose own image is ranked first among 5000 images (ties counted against the method)."
         },
-        "linear_projection_text": {
-          "type": "baseline",
-          "recall_at_1": 0.59,
-          "ndcg_at_10": 0.82,
-          "image_anisotropy": 0.87
+        "t2i_recall_at_5": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Fraction of captions whose own image is in the top 5 of 5000."
         },
-        "lco_emb_text_lora": {
-          "type": "proposed",
-          "recall_at_1": 0.29,
-          "ndcg_at_10": 0.46,
-          "image_anisotropy": 0.97
+        "i2t_recall_at_1": {
+          "higher_is_better": true,
+          "coefficient": 0.75,
+          "description": "Fraction of images whose best-ranked caption (of 25000) is one of its own five captions."
         }
-      }
+      },
+      "results": {}
     }
   },
   "_paper_reported_numbers": {
@@ -95,8 +74,8 @@
         "multilingual_image_retrieval": 51.61,
         "visual_sts_english": 81.88,
         "visual_sts_cross": 74.97,
-        "visual_sts_multi": 78.30,
-        "document_understanding": 57.90,
+        "visual_sts_multi": 78.3,
+        "document_understanding": 57.9,
         "linear_probe": 53.05,
         "average": 66.28
       }

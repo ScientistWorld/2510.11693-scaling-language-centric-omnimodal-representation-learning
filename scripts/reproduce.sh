@@ -1,25 +1,15 @@
 #!/bin/bash
-# Reproduce the packaged core experiment end-to-end.
+# Reproduce the packaged reference end to end (needs one GPU):
+#   1. unadapted-backbone and projection-only baselines
+#   2. the paper's method (LCO-EMB text-only LoRA contrastive refinement)
+#   3. visible and held-out scoring of every method under outputs/
 #
-# Assumes:
-#   - Container is built (environment/container.sif)
-#   - Data and models are downloaded (via scripts/download.sh)
-#   - Working directory is /home/user
-#
-# This is the "gold standard" reproduction entry point. It regenerates method
-# artifacts, optional ablation artifacts, and all standard scores from those
-# artifacts.
+# Assumes scripts/download.sh has been run and the container is built.
 
 set -euo pipefail
-
 cd /home/user
 
+bash scripts/baseline.sh
 bash scripts/method.sh
-
-if [ "${RUN_PROJECTION_ABLATION:-1}" = "1" ]; then
-  python baseline/projection_adapter.py
-  bash scripts/evaluate.sh
-fi
-
 bash scripts/evaluate_train.sh
 bash scripts/evaluate_test.sh
