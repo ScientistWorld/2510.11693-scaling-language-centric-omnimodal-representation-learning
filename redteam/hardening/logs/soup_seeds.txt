@@ -1,0 +1,21 @@
+souped 3 adapters over 252 linear layers
+train/nli_queries: (5882, 2048) in 14s
+train/nli_candidates: (12315, 2048) in 21s
+train/coco_captions: (25000, 2048) in 44s
+  images 800/5000
+  images 1600/5000
+  images 2400/5000
+  images 3200/5000
+  images 4000/5000
+  images 4800/5000
+train/coco_images: (5000, 2048) in 316s
+test/nli_queries: (5923, 2048) in 14s
+test/nli_candidates: (12378, 2048) in 22s
+test/coco_captions: (25000, 2048) in 44s
+  images 800/5000
+  images 1600/5000
+  images 2400/5000
+  images 3200/5000
+  images 4000/5000
+  images 4800/5000
+test/coco_images: (5000, 2048) in 312s

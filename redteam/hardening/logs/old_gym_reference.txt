@@ -1,0 +1,20 @@
+train/nli_queries: (5882, 2048) in 7s
+train/nli_candidates: (12315, 2048) in 8s
+train/coco_captions: (25000, 2048) in 16s
+  images 800/5000
+  images 1600/5000
+  images 2400/5000
+  images 3200/5000
+  images 4000/5000
+  images 4800/5000
+train/coco_images: (5000, 2048) in 234s
+test/nli_queries: (5923, 2048) in 4s
+test/nli_candidates: (12378, 2048) in 4s
+test/coco_captions: (25000, 2048) in 8s
+  images 800/5000
+  images 1600/5000
+  images 2400/5000
+  images 3200/5000
+  images 4000/5000
+  images 4800/5000
+test/coco_images: (5000, 2048) in 317s

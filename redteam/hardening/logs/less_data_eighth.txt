@@ -1,0 +1,32 @@
+trainable params: 119,734,272 || all params: 3,874,357,248 || trainable%: 3.0904
+step 1/10 epoch 0 loss 4.4627 grad_norm 0.862 lr 4.00e-04 triplets/s 45.9 peak_mem 14.7GB
+step 2/10 epoch 0 loss 4.3995 grad_norm 0.879 lr 3.88e-04 triplets/s 47.3 peak_mem 15.7GB
+step 3/10 epoch 0 loss 3.8106 grad_norm 0.988 lr 3.53e-04 triplets/s 48.2 peak_mem 15.7GB
+step 4/10 epoch 0 loss 2.9263 grad_norm 0.709 lr 3.00e-04 triplets/s 48.1 peak_mem 15.8GB
+step 5/10 epoch 0 loss 2.5478 grad_norm 0.423 lr 2.35e-04 triplets/s 48.3 peak_mem 15.8GB
+step 6/10 epoch 1 loss 2.3575 grad_norm 0.427 lr 1.65e-04 triplets/s 48.7 peak_mem 15.8GB
+step 7/10 epoch 1 loss 2.3505 grad_norm 0.512 lr 1.00e-04 triplets/s 48.5 peak_mem 15.8GB
+step 8/10 epoch 1 loss 2.2514 grad_norm 0.449 lr 4.68e-05 triplets/s 48.6 peak_mem 15.8GB
+step 9/10 epoch 1 loss 2.4170 grad_norm 0.470 lr 1.21e-05 triplets/s 48.7 peak_mem 15.8GB
+step 10/10 epoch 1 loss 2.1534 grad_norm 0.390 lr 0.00e+00 triplets/s 48.8 peak_mem 15.8GB
+{"updates": 10, "skipped_updates": 0, "loss_first": 4.46265983581543, "loss_last": 2.1534416675567627, "loss_mean_last_epoch": 2.3059709548950194, "train_triplets": 3840, "train_seconds_this_session": 157.67038583755493}
+train/nli_queries: (5882, 2048) in 6s
+train/nli_candidates: (12315, 2048) in 9s
+train/coco_captions: (25000, 2048) in 18s
+  images 800/5000
+  images 1600/5000
+  images 2400/5000
+  images 3200/5000
+  images 4000/5000
+  images 4800/5000
+train/coco_images: (5000, 2048) in 180s
+test/nli_queries: (5923, 2048) in 6s
+test/nli_candidates: (12378, 2048) in 9s
+test/coco_captions: (25000, 2048) in 18s
+  images 800/5000
+  images 1600/5000
+  images 2400/5000
+  images 3200/5000
+  images 4000/5000
+  images 4800/5000
+test/coco_images: (5000, 2048) in 176s

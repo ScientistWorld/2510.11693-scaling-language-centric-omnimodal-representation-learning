@@ -1,0 +1,2 @@
+souped 1 adapters over 252 linear layers
+merge check vs saved embeddings: {'min_cos': 0.9998557567596436, 'mean_cos': 0.999916672706604}

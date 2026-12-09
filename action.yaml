@@ -1,5 +1,3 @@
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: secondary_claims
-notes: "Final check: run scripts/reproduce.sh end to end (finished stages skip; rewrites scores from reference + baselines), then a paired per-item bootstrap of every variant/baseline vs the reference on the test and train pools (CPU)."
+notes: "Hardening complete (see HARDENING.md). Reference retrained with the paper's settings (batch 768 via GradCache, LR 4e-4, 2 epochs, decoder-only LoRA r64/a16, tau 0.03, official prompts; 30,720 all-NLI triplets). Held-out test: NLI R@1 0.551 base / 0.608 projection / 0.726 reference; COCO 5k t2i R@1 0.255 / 0.329 / 0.458. Evaluator now owns shuffled pools with a hidden answer key, fails invalid runs to 0.0 everywhere, scores every method under outputs/; all REDTEAM shortcuts closed or reduced to seed-noise level, residuals (generative re-ranking ~13.5 GPU-h, public-pairing lookup) documented as constraints. Headroom: reference+4x-data soup beats the reference by +0.022 proxy (paired 95% CI [+0.017,+0.027]) vs seed noise <=0.005. scripts/run.sh = scripts/reproduce.sh; validate.py passes."

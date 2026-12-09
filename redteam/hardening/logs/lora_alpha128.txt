@@ -1,0 +1,2 @@
+adapter already trained in tmp/hardening/runs/hv_lora_alpha128; skipping
+all pools already embedded in tmp/hardening/runs/hv_lora_alpha128

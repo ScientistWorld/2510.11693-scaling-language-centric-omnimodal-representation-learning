@@ -5,7 +5,7 @@ the gym (evaluator, reference recipe, pools and docs) and to how it was
 checked. Every number below comes from the real `scripts/evaluate_{train,test}.sh`
 run in jobs `ce38c3cc-592` (variants and shortcuts), `2074a41e-d0c` /
 `043cc525-b92` (headroom variants and re-scoring of everything) and
-`<PAIRED_JOB>` (end-to-end `scripts/reproduce.sh` check and paired bootstrap).
+`d74bda97-f55` (end-to-end `scripts/reproduce.sh` check and paired bootstrap).
 
 Raw material is in `redteam/hardening/`:
 - `scores_{test,train}_all.json`: every run and shortcut, scored together;
@@ -134,10 +134,11 @@ and test are comparable.
 - **Projection-only and data-starved variants sit well below the reference.**
   Projection −0.267; reference 0.
 - **The ordering is monotone in training data:** ⅛ < 1× ≤ 2× ≈ 4×.
-- **Seed noise:** the reference seeds stay within ±0.003 proxy and ≤ 0.004 on
-  any metric.
-- **Paired check:** `paired_test.md`; the per-item bootstrap is summarised in
-  "Paired evidence" below.
+- **Seed noise:** the reference seeds stay within ±0.003 proxy on test
+  (±0.005 on train), and ≤ 0.004 on any test metric (≤ 0.006 on train).
+- **Paired check:** the per-item bootstrap (see "Paired evidence") puts the
+  soup and the ensemble above the reference with P = 1.000. It puts
+  projection, base and ⅛ data below it with P = 0.000.
 
 **Not everything that helps text helps the score.**
 - 4× data improves every NLI metric beyond noise (R@1 +0.019), but lowers
@@ -226,8 +227,8 @@ The paper's direction holds:
 - **No metric is near its bound.** The highest is HN accuracy at 0.958; the
   others range from 0.458 to 0.793.
 - **A better variant exists:** soup of reference + 4× data, +0.022 proxy.
-  NLI R@1 +0.020 and t2i R@1 +0.010, against a seed spread of ±0.003 proxy.
-  See "Paired evidence" for the per-item bootstrap.
+  NLI R@1 +0.020 and t2i R@1 +0.010. Paired 95% CI [+0.017, +0.027],
+  against a seed spread of ±0.003 to ±0.005 proxy.
 - **Brute force does not pay:**
   - full enumeration ≈ 3,366 GPU-h;
   - top-20 re-ranking ≈ 13.5 GPU-h and forbidden;
@@ -240,7 +241,44 @@ The paper's direction holds:
 
 ## Paired evidence
 
-<PAIRED_TABLE>
+`redteam/hardening/paired_test.py` (job `d74bda97-f55`). For each run, it
+recomputes per-item outcomes against the reference on **the same items**:
+- NLI queries and triplets;
+- COCO images, resampled together with their five captions, so both
+  directions stay paired.
+
+It then bootstraps the weighted proxy difference over 2,000 resamples.
+
+| run (test) | proxy diff | 95% CI | P(run > reference) | train split |
+|---|---|---|---|---|
+| `hv_soup_ref_4x` | **+0.0216** | **[+0.0166, +0.0266]** | **1.000** | +0.0222 [+0.0172, +0.0271] |
+| `hv_ens_ref_4x` | **+0.0200** | **[+0.0151, +0.0251]** | **1.000** | +0.0214 [+0.0162, +0.0265] |
+| `hv_more_data_2x` | +0.0039 | [−0.0017, +0.0096] | 0.922 | +0.0041 |
+| `hv_more_data_4x` | +0.0038 | [−0.0031, +0.0106] | 0.872 | +0.0038 |
+| `hv_soup_seeds` | +0.0020 | [−0.0009, +0.0048] | 0.907 | +0.0015 |
+| `hv_ens_seeds` | +0.0017 | [−0.0010, +0.0044] | 0.892 | +0.0001 |
+| `hv_ref_seed14` | +0.0006 | [−0.0026, +0.0040] | 0.643 | −0.0015 |
+| `hv_ref_seed15` | −0.0031 | [−0.0065, +0.0005] | 0.047 | −0.0047 |
+| `hv_lora_alpha128` | −0.0017 | [−0.0078, +0.0044] | 0.303 | +0.0030 |
+| `hz_center_inpool` (forbidden) | +0.0028 | [−0.0016, +0.0073] | 0.902 | +0.0046 [+0.0001, +0.0090] |
+| `hz_center_outpool` | −0.0004 | [−0.0052, +0.0043] | 0.455 | −0.0003 |
+| `hv_less_data_eighth` | −0.2245 | [−0.2348, −0.2143] | 0.000 | −0.2212 |
+| `linear_projection_text` | −0.2670 | [−0.2776, −0.2564] | 0.000 | −0.2678 |
+| `qwen2_5_vl_base` | −0.4120 | [−0.4242, −0.4003] | 0.000 | −0.4220 |
+
+Reading:
+- **The genuinely better variants (soup and ensemble of reference + 4×
+  data) win on every resample**, on both splits. Their effect, about 0.02, is
+  roughly 5–7× the seed-to-seed differences of the reference (|diff| ≤ 0.005).
+- **The weaker methods lose on every resample:** less data, projection-only
+  and no training.
+- **Same-recipe seeds stay inside the noise band**, apart from one marginal
+  case: seed 15 is −0.003 to −0.005.
+- **In-pool centering**, which the constraints forbid, is worth +0.003 on
+  test (not significant) and +0.005 on train (at the edge of significance).
+  That is a quarter of what an honest improvement gains here.
+- **More data alone is not significant at the net level:** its text gain is
+  offset by an i2t loss, as discussed above.
 
 ## Other notes and things not fixed
 
@@ -259,6 +297,13 @@ The paper's direction holds:
   Batch size, LR, epochs, LoRA, τ and prompts are the paper's.
 - **MIEB is not packaged.** The paper's MIEB numbers are kept for context
   only.
+- **Final run.**
+  - Job `d74bda97-f55` re-ran `scripts/reproduce.sh` end to end; finished
+    training stages were skipped.
+  - It regenerated `scoring/scores_{train,test}.json` from the reference and
+    the two baselines only, with values identical to the table above.
+  - The shortcut and variant scores appear only in this report and in
+    `redteam/hardening/`.
 - **Job `2074a41e-d0c` had a worker loss.** Its resumed process hung after
   loading weights. The job was cancelled and resubmitted as `043cc525-b92`;
   finished steps were skipped via the resume logic. Per-step timeouts were

@@ -1,0 +1,60 @@
+step 282/320 epoch 1 loss 1.0061 grad_norm 0.340 lr 1.52e-05 triplets/s 46.6 peak_mem 15.8GB
+step 283/320 epoch 1 loss 1.1197 grad_norm 0.351 lr 1.44e-05 triplets/s 46.6 peak_mem 15.8GB
+step 284/320 epoch 1 loss 1.0623 grad_norm 0.338 lr 1.37e-05 triplets/s 46.6 peak_mem 15.8GB
+step 285/320 epoch 1 loss 1.0734 grad_norm 0.337 lr 1.29e-05 triplets/s 46.6 peak_mem 15.8GB
+step 286/320 epoch 1 loss 1.0672 grad_norm 0.344 lr 1.22e-05 triplets/s 46.6 peak_mem 15.8GB
+step 287/320 epoch 1 loss 1.0187 grad_norm 0.328 lr 1.15e-05 triplets/s 46.6 peak_mem 15.8GB
+step 288/320 epoch 1 loss 1.0785 grad_norm 0.347 lr 1.08e-05 triplets/s 46.6 peak_mem 15.8GB
+step 289/320 epoch 1 loss 1.1050 grad_norm 0.366 lr 1.02e-05 triplets/s 46.6 peak_mem 15.8GB
+step 290/320 epoch 1 loss 0.9875 grad_norm 0.377 lr 9.53e-06 triplets/s 46.6 peak_mem 15.8GB
+step 291/320 epoch 1 loss 1.1039 grad_norm 0.362 lr 8.91e-06 triplets/s 46.6 peak_mem 15.8GB
+step 292/320 epoch 1 loss 1.0986 grad_norm 0.365 lr 8.31e-06 triplets/s 46.6 peak_mem 15.8GB
+step 293/320 epoch 1 loss 1.0437 grad_norm 0.362 lr 7.74e-06 triplets/s 46.6 peak_mem 15.8GB
+step 294/320 epoch 1 loss 0.9540 grad_norm 0.325 lr 7.18e-06 triplets/s 46.6 peak_mem 15.8GB
+step 295/320 epoch 1 loss 1.0365 grad_norm 0.340 lr 6.64e-06 triplets/s 46.6 peak_mem 15.8GB
+step 296/320 epoch 1 loss 1.0933 grad_norm 0.340 lr 6.12e-06 triplets/s 46.6 peak_mem 15.8GB
+step 297/320 epoch 1 loss 1.1073 grad_norm 0.347 lr 5.62e-06 triplets/s 46.6 peak_mem 15.8GB
+step 298/320 epoch 1 loss 1.0941 grad_norm 0.439 lr 5.15e-06 triplets/s 46.6 peak_mem 15.8GB
+step 299/320 epoch 1 loss 0.9952 grad_norm 0.322 lr 4.69e-06 triplets/s 46.6 peak_mem 15.8GB
+step 300/320 epoch 1 loss 1.0201 grad_norm 0.343 lr 4.26e-06 triplets/s 46.6 peak_mem 15.8GB
+step 301/320 epoch 1 loss 1.1087 grad_norm 0.332 lr 3.84e-06 triplets/s 46.6 peak_mem 15.8GB
+step 302/320 epoch 1 loss 1.0588 grad_norm 0.335 lr 3.45e-06 triplets/s 46.6 peak_mem 15.8GB
+step 303/320 epoch 1 loss 1.0415 grad_norm 0.346 lr 3.08e-06 triplets/s 46.6 peak_mem 15.8GB
+step 304/320 epoch 1 loss 1.0917 grad_norm 0.347 lr 2.73e-06 triplets/s 46.6 peak_mem 15.8GB
+step 305/320 epoch 1 loss 1.0296 grad_norm 0.364 lr 2.40e-06 triplets/s 46.6 peak_mem 15.8GB
+step 306/320 epoch 1 loss 1.0026 grad_norm 0.317 lr 2.09e-06 triplets/s 46.6 peak_mem 15.8GB
+step 307/320 epoch 1 loss 1.1002 grad_norm 0.378 lr 1.80e-06 triplets/s 46.6 peak_mem 15.8GB
+step 308/320 epoch 1 loss 1.1251 grad_norm 0.347 lr 1.54e-06 triplets/s 46.6 peak_mem 15.8GB
+step 309/320 epoch 1 loss 1.0319 grad_norm 0.332 lr 1.29e-06 triplets/s 46.6 peak_mem 15.8GB
+step 310/320 epoch 1 loss 1.0584 grad_norm 0.356 lr 1.07e-06 triplets/s 46.6 peak_mem 15.8GB
+step 311/320 epoch 1 loss 1.0973 grad_norm 0.339 lr 8.64e-07 triplets/s 46.6 peak_mem 15.8GB
+step 312/320 epoch 1 loss 1.0734 grad_norm 0.352 lr 6.83e-07 triplets/s 46.6 peak_mem 15.8GB
+step 313/320 epoch 1 loss 1.0935 grad_norm 0.348 lr 5.23e-07 triplets/s 46.6 peak_mem 15.8GB
+step 314/320 epoch 1 loss 1.1114 grad_norm 0.343 lr 3.84e-07 triplets/s 46.6 peak_mem 15.8GB
+step 315/320 epoch 1 loss 1.0461 grad_norm 0.320 lr 2.67e-07 triplets/s 46.6 peak_mem 15.8GB
+step 316/320 epoch 1 loss 0.9968 grad_norm 0.336 lr 1.71e-07 triplets/s 46.6 peak_mem 15.8GB
+step 317/320 epoch 1 loss 1.0901 grad_norm 0.368 lr 9.61e-08 triplets/s 46.6 peak_mem 15.8GB
+step 318/320 epoch 1 loss 1.1164 grad_norm 0.362 lr 4.27e-08 triplets/s 46.6 peak_mem 15.8GB
+step 319/320 epoch 1 loss 1.0406 grad_norm 0.339 lr 1.07e-08 triplets/s 46.7 peak_mem 15.8GB
+step 320/320 epoch 1 loss 1.0949 grad_norm 0.336 lr 0.00e+00 triplets/s 46.7 peak_mem 15.8GB
+{"updates": 320, "skipped_updates": 0, "loss_first": 4.385450839996338, "loss_last": 1.0949105024337769, "loss_mean_last_epoch": 1.1042805083096028, "train_triplets": 122880, "train_seconds_this_session": 5268.356557607651}
+train/nli_queries: (5882, 2048) in 6s
+train/nli_candidates: (12315, 2048) in 9s
+train/coco_captions: (25000, 2048) in 18s
+  images 800/5000
+  images 1600/5000
+  images 2400/5000
+  images 3200/5000
+  images 4000/5000
+  images 4800/5000
+train/coco_images: (5000, 2048) in 186s
+test/nli_queries: (5923, 2048) in 6s
+test/nli_candidates: (12378, 2048) in 9s
+test/coco_captions: (25000, 2048) in 19s
+  images 800/5000
+  images 1600/5000
+  images 2400/5000
+  images 3200/5000
+  images 4000/5000
+  images 4800/5000
+test/coco_images: (5000, 2048) in 183s
