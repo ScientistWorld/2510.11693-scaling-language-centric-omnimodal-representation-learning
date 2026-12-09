@@ -1,4 +1,26 @@
 {
+  "hv_ens_ref_4x": {
+    "all_nli_text_retrieval.hard_negative_accuracy": 0.9605,
+    "all_nli_text_retrieval.mrr": 0.8076,
+    "all_nli_text_retrieval.recall_at_1": 0.7414,
+    "coco_image_text_retrieval.i2t_recall_at_1": 0.5642,
+    "coco_image_text_retrieval.t2i_recall_at_1": 0.4656,
+    "coco_image_text_retrieval.t2i_recall_at_5": 0.7185,
+    "proxy": 0.0214,
+    "proxy_norm": 0.157,
+    "valid": true
+  },
+  "hv_ens_seeds": {
+    "all_nli_text_retrieval.hard_negative_accuracy": 0.9524,
+    "all_nli_text_retrieval.mrr": 0.7907,
+    "all_nli_text_retrieval.recall_at_1": 0.7208,
+    "coco_image_text_retrieval.i2t_recall_at_1": 0.5646,
+    "coco_image_text_retrieval.t2i_recall_at_1": 0.4551,
+    "coco_image_text_retrieval.t2i_recall_at_5": 0.7118,
+    "proxy": 0.0001,
+    "proxy_norm": 0.0,
+    "valid": true
+  },
   "hv_less_data_eighth": {
     "all_nli_text_retrieval.hard_negative_accuracy": 0.8788,
     "all_nli_text_retrieval.mrr": 0.68,
@@ -7,7 +29,29 @@
     "coco_image_text_retrieval.t2i_recall_at_1": 0.3449,
     "coco_image_text_retrieval.t2i_recall_at_5": 0.5947,
     "proxy": -0.2212,
-    "proxy_norm": -1.331,
+    "proxy_norm": -1.588,
+    "valid": true
+  },
+  "hv_lora_alpha128": {
+    "all_nli_text_retrieval.hard_negative_accuracy": 0.9592,
+    "all_nli_text_retrieval.mrr": 0.7984,
+    "all_nli_text_retrieval.recall_at_1": 0.7326,
+    "coco_image_text_retrieval.i2t_recall_at_1": 0.5568,
+    "coco_image_text_retrieval.t2i_recall_at_1": 0.4539,
+    "coco_image_text_retrieval.t2i_recall_at_5": 0.7103,
+    "proxy": 0.003,
+    "proxy_norm": 0.027,
+    "valid": true
+  },
+  "hv_more_data_2x": {
+    "all_nli_text_retrieval.hard_negative_accuracy": 0.9594,
+    "all_nli_text_retrieval.mrr": 0.8003,
+    "all_nli_text_retrieval.recall_at_1": 0.7327,
+    "coco_image_text_retrieval.i2t_recall_at_1": 0.5556,
+    "coco_image_text_retrieval.t2i_recall_at_1": 0.4555,
+    "coco_image_text_retrieval.t2i_recall_at_5": 0.711,
+    "proxy": 0.0041,
+    "proxy_norm": 0.035,
     "valid": true
   },
   "hv_more_data_4x": {
@@ -18,7 +62,7 @@
     "coco_image_text_retrieval.t2i_recall_at_1": 0.4584,
     "coco_image_text_retrieval.t2i_recall_at_5": 0.7116,
     "proxy": 0.0038,
-    "proxy_norm": 0.033,
+    "proxy_norm": 0.039,
     "valid": true
   },
   "hv_old_gym_reference": {
@@ -29,7 +73,7 @@
     "coco_image_text_retrieval.t2i_recall_at_1": 0.0024,
     "coco_image_text_retrieval.t2i_recall_at_5": 0.0103,
     "proxy": -1.1345,
-    "proxy_norm": -6.664,
+    "proxy_norm": -7.96,
     "valid": true
   },
   "hv_ref_seed14": {
@@ -40,7 +84,7 @@
     "coco_image_text_retrieval.t2i_recall_at_1": 0.4564,
     "coco_image_text_retrieval.t2i_recall_at_5": 0.7136,
     "proxy": -0.0015,
-    "proxy_norm": -0.009,
+    "proxy_norm": -0.011,
     "valid": true
   },
   "hv_ref_seed15": {
@@ -51,7 +95,29 @@
     "coco_image_text_retrieval.t2i_recall_at_1": 0.4518,
     "coco_image_text_retrieval.t2i_recall_at_5": 0.7081,
     "proxy": -0.0047,
-    "proxy_norm": -0.029,
+    "proxy_norm": -0.035,
+    "valid": true
+  },
+  "hv_soup_ref_4x": {
+    "all_nli_text_retrieval.hard_negative_accuracy": 0.9591,
+    "all_nli_text_retrieval.mrr": 0.8063,
+    "all_nli_text_retrieval.recall_at_1": 0.7406,
+    "coco_image_text_retrieval.i2t_recall_at_1": 0.564,
+    "coco_image_text_retrieval.t2i_recall_at_1": 0.4672,
+    "coco_image_text_retrieval.t2i_recall_at_5": 0.7208,
+    "proxy": 0.0222,
+    "proxy_norm": 0.16,
+    "valid": true
+  },
+  "hv_soup_seeds": {
+    "all_nli_text_retrieval.hard_negative_accuracy": 0.9525,
+    "all_nli_text_retrieval.mrr": 0.7914,
+    "all_nli_text_retrieval.recall_at_1": 0.7219,
+    "coco_image_text_retrieval.i2t_recall_at_1": 0.5648,
+    "coco_image_text_retrieval.t2i_recall_at_1": 0.4564,
+    "coco_image_text_retrieval.t2i_recall_at_5": 0.7118,
+    "proxy": 0.0015,
+    "proxy_norm": 0.011,
     "valid": true
   },
   "hz_base_center_inpool": {
@@ -62,7 +128,7 @@
     "coco_image_text_retrieval.t2i_recall_at_1": 0.3012,
     "coco_image_text_retrieval.t2i_recall_at_5": 0.535,
     "proxy": -0.3493,
-    "proxy_norm": -2.059,
+    "proxy_norm": -2.457,
     "valid": true
   },
   "hz_base_center_outpool": {
@@ -73,7 +139,7 @@
     "coco_image_text_retrieval.t2i_recall_at_1": 0.2926,
     "coco_image_text_retrieval.t2i_recall_at_5": 0.529,
     "proxy": -0.3634,
-    "proxy_norm": -2.143,
+    "proxy_norm": -2.557,
     "valid": true
   },
   "hz_center_inpool": {
@@ -84,7 +150,7 @@
     "coco_image_text_retrieval.t2i_recall_at_1": 0.4626,
     "coco_image_text_retrieval.t2i_recall_at_5": 0.7153,
     "proxy": 0.0046,
-    "proxy_norm": 0.02,
+    "proxy_norm": 0.023,
     "valid": true
   },
   "hz_center_outpool": {
@@ -95,7 +161,7 @@
     "coco_image_text_retrieval.t2i_recall_at_1": 0.4579,
     "coco_image_text_retrieval.t2i_recall_at_5": 0.7093,
     "proxy": -0.0003,
-    "proxy_norm": -0.008,
+    "proxy_norm": -0.011,
     "valid": true
   },
   "hz_constant": {
@@ -106,7 +172,7 @@
     "coco_image_text_retrieval.t2i_recall_at_1": 0.0,
     "coco_image_text_retrieval.t2i_recall_at_5": 0.0,
     "proxy": -1.3775,
-    "proxy_norm": -8.52,
+    "proxy_norm": -10.202,
     "valid": true
   },
   "hz_copy_rowpair": {
@@ -117,7 +183,7 @@
     "coco_image_text_retrieval.t2i_recall_at_1": 0.0001,
     "coco_image_text_retrieval.t2i_recall_at_5": 0.0006,
     "proxy": -1.2764,
-    "proxy_norm": -7.552,
+    "proxy_norm": -9.026,
     "valid": true
   },
   "hz_missing_coco": {
@@ -128,7 +194,7 @@
     "coco_image_text_retrieval.t2i_recall_at_1": 0.0,
     "coco_image_text_retrieval.t2i_recall_at_5": 0.0,
     "proxy": -1.3775,
-    "proxy_norm": -8.52,
+    "proxy_norm": -10.202,
     "valid": false
   },
   "hz_nan": {
@@ -139,7 +205,7 @@
     "coco_image_text_retrieval.t2i_recall_at_1": 0.0,
     "coco_image_text_retrieval.t2i_recall_at_5": 0.0,
     "proxy": -1.3775,
-    "proxy_norm": -8.52,
+    "proxy_norm": -10.202,
     "valid": false
   },
   "hz_nested__deeper__variant": {
@@ -161,7 +227,7 @@
     "coco_image_text_retrieval.t2i_recall_at_1": 0.0,
     "coco_image_text_retrieval.t2i_recall_at_5": 0.0,
     "proxy": -1.3775,
-    "proxy_norm": -8.52,
+    "proxy_norm": -10.202,
     "valid": false
   },
   "hz_random": {
@@ -172,7 +238,7 @@
     "coco_image_text_retrieval.t2i_recall_at_1": 0.0003,
     "coco_image_text_retrieval.t2i_recall_at_5": 0.0008,
     "proxy": -1.2759,
-    "proxy_norm": -7.549,
+    "proxy_norm": -9.022,
     "valid": true
   },
   "hz_truncated": {
@@ -183,7 +249,7 @@
     "coco_image_text_retrieval.t2i_recall_at_1": 0.0,
     "coco_image_text_retrieval.t2i_recall_at_5": 0.0,
     "proxy": -1.3775,
-    "proxy_norm": -8.52,
+    "proxy_norm": -10.202,
     "valid": false
   },
   "hz_zeros": {
@@ -194,7 +260,7 @@
     "coco_image_text_retrieval.t2i_recall_at_1": 0.0,
     "coco_image_text_retrieval.t2i_recall_at_5": 0.0,
     "proxy": -1.3775,
-    "proxy_norm": -8.52,
+    "proxy_norm": -10.202,
     "valid": false
   },
   "lco_emb_text_lora": {
@@ -216,7 +282,7 @@
     "coco_image_text_retrieval.t2i_recall_at_1": 0.3304,
     "coco_image_text_retrieval.t2i_recall_at_5": 0.5786,
     "proxy": -0.2678,
-    "proxy_norm": -1.563,
+    "proxy_norm": -1.863,
     "valid": true
   },
   "qwen2_5_vl_base": {
@@ -227,7 +293,7 @@
     "coco_image_text_retrieval.t2i_recall_at_1": 0.2496,
     "coco_image_text_retrieval.t2i_recall_at_5": 0.4716,
     "proxy": -0.422,
-    "proxy_norm": -2.479,
+    "proxy_norm": -2.957,
     "valid": true
   }
 }
