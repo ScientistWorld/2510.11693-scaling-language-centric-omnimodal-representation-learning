@@ -1,0 +1,89 @@
+{
+  "_diagnostics_unscored": {
+    "lco_emb_text_lora": {
+      "coco_captions_anisotropy": 0.5052833016655337,
+      "coco_images_anisotropy": 0.4946910912268877,
+      "nli_candidates_anisotropy": 0.40728435971826965,
+      "nli_queries_anisotropy": 0.40028379335274017
+    },
+    "linear_projection_text": {
+      "coco_captions_anisotropy": 0.5196201688183592,
+      "coco_images_anisotropy": 0.518009313696066,
+      "nli_candidates_anisotropy": 0.4526582550839259,
+      "nli_queries_anisotropy": 0.44688552377355467
+    },
+    "qwen2_5_vl_base": {
+      "coco_captions_anisotropy": 0.8342428467803242,
+      "coco_images_anisotropy": 0.8134800588899816,
+      "nli_candidates_anisotropy": 0.8276163109557017,
+      "nli_queries_anisotropy": 0.8153798473692606
+    }
+  },
+  "_metadata": {
+    "artifact_source": "outputs/<method>/test/<pool>.npy",
+    "failed_runs_score": 0.0,
+    "pool_sizes": {
+      "coco_captions": 25000,
+      "coco_images": 5000,
+      "nli_candidates": 12378,
+      "nli_queries": 5923,
+      "nli_scored_queries": 5923,
+      "nli_triplets": 6599
+    },
+    "slice": "test"
+  },
+  "_status": {
+    "lco_emb_text_lora": {
+      "errors": [],
+      "valid": true
+    },
+    "linear_projection_text": {
+      "errors": [],
+      "valid": true
+    },
+    "qwen2_5_vl_base": {
+      "errors": [],
+      "valid": true
+    }
+  },
+  "experiments": {
+    "all_nli_text_retrieval": {
+      "results": {
+        "lco_emb_text_lora": {
+          "hard_negative_accuracy": 0.9575693286861646,
+          "mrr": 0.7932423314618247,
+          "recall_at_1": 0.7259834543305758
+        },
+        "linear_projection_text": {
+          "hard_negative_accuracy": 0.9228671010759206,
+          "mrr": 0.6897770911108818,
+          "recall_at_1": 0.6083066013844336
+        },
+        "qwen2_5_vl_base": {
+          "hard_negative_accuracy": 0.8752841339596908,
+          "mrr": 0.6241005681061387,
+          "recall_at_1": 0.550565591760932
+        }
+      }
+    },
+    "coco_image_text_retrieval": {
+      "results": {
+        "lco_emb_text_lora": {
+          "i2t_recall_at_1": 0.577,
+          "t2i_recall_at_1": 0.45804,
+          "t2i_recall_at_5": 0.713
+        },
+        "linear_projection_text": {
+          "i2t_recall_at_1": 0.4102,
+          "t2i_recall_at_1": 0.32864,
+          "t2i_recall_at_5": 0.58088
+        },
+        "qwen2_5_vl_base": {
+          "i2t_recall_at_1": 0.3552,
+          "t2i_recall_at_1": 0.2552,
+          "t2i_recall_at_5": 0.4796
+        }
+      }
+    }
+  }
+}

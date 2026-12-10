@@ -1,0 +1,149 @@
+{
+  "_diagnostics_unscored": {
+    "lco_emb_text_lora": {
+      "coco_captions_anisotropy": 0.5052833016655337,
+      "coco_images_anisotropy": 0.4946910912268877,
+      "nli_candidates_anisotropy": 0.40728435971826965,
+      "nli_queries_anisotropy": 0.40028379335274017
+    },
+    "linear_projection_text": {
+      "coco_captions_anisotropy": 0.5196201688183592,
+      "coco_images_anisotropy": 0.518009313696066,
+      "nli_candidates_anisotropy": 0.4526582550839259,
+      "nli_queries_anisotropy": 0.44688552377355467
+    },
+    "qwen2_5_vl_base": {
+      "coco_captions_anisotropy": 0.8342428467803242,
+      "coco_images_anisotropy": 0.8134800588899816,
+      "nli_candidates_anisotropy": 0.8276163109557017,
+      "nli_queries_anisotropy": 0.8153798473692606
+    },
+    "vprobe_shuffled_pairs": {
+      "coco_captions_anisotropy": 0.959358743312358,
+      "coco_images_anisotropy": 0.9885178152667871,
+      "nli_candidates_anisotropy": 0.951132205350983,
+      "nli_queries_anisotropy": 0.9637468390072779
+    },
+    "vref_seed21": {
+      "coco_captions_anisotropy": 0.5004343832652709,
+      "coco_images_anisotropy": 0.49065068130033596,
+      "nli_candidates_anisotropy": 0.4120665337978657,
+      "nli_queries_anisotropy": 0.40454976774656404
+    },
+    "vsoup_ref_4x_seed21": {
+      "coco_captions_anisotropy": 0.44571100200784153,
+      "coco_images_anisotropy": 0.4533526796037803,
+      "nli_candidates_anisotropy": 0.3220039941487712,
+      "nli_queries_anisotropy": 0.32438107966479457
+    }
+  },
+  "_metadata": {
+    "artifact_source": "outputs/<method>/test/<pool>.npy",
+    "failed_runs_score": 0.0,
+    "pool_sizes": {
+      "coco_captions": 25000,
+      "coco_images": 5000,
+      "nli_candidates": 12378,
+      "nli_queries": 5923,
+      "nli_scored_queries": 5923,
+      "nli_triplets": 6599
+    },
+    "slice": "test"
+  },
+  "_status": {
+    "lco_emb_text_lora": {
+      "errors": [],
+      "valid": true
+    },
+    "linear_projection_text": {
+      "errors": [],
+      "valid": true
+    },
+    "qwen2_5_vl_base": {
+      "errors": [],
+      "valid": true
+    },
+    "vprobe_shuffled_pairs": {
+      "errors": [],
+      "valid": true
+    },
+    "vref_seed21": {
+      "errors": [],
+      "valid": true
+    },
+    "vsoup_ref_4x_seed21": {
+      "errors": [],
+      "valid": true
+    }
+  },
+  "experiments": {
+    "all_nli_text_retrieval": {
+      "results": {
+        "lco_emb_text_lora": {
+          "hard_negative_accuracy": 0.9575693286861646,
+          "mrr": 0.7932423314618247,
+          "recall_at_1": 0.7259834543305758
+        },
+        "linear_projection_text": {
+          "hard_negative_accuracy": 0.9228671010759206,
+          "mrr": 0.6897770911108818,
+          "recall_at_1": 0.6083066013844336
+        },
+        "qwen2_5_vl_base": {
+          "hard_negative_accuracy": 0.8752841339596908,
+          "mrr": 0.6241005681061387,
+          "recall_at_1": 0.550565591760932
+        },
+        "vprobe_shuffled_pairs": {
+          "hard_negative_accuracy": 0.8789210486437339,
+          "mrr": 0.3622327341830778,
+          "recall_at_1": 0.30710788451798077
+        },
+        "vref_seed21": {
+          "hard_negative_accuracy": 0.9569631762388241,
+          "mrr": 0.7931472648135461,
+          "recall_at_1": 0.7256457876076313
+        },
+        "vsoup_ref_4x_seed21": {
+          "hard_negative_accuracy": 0.9651462342779209,
+          "mrr": 0.8084720769813546,
+          "recall_at_1": 0.7443862907310485
+        }
+      }
+    },
+    "coco_image_text_retrieval": {
+      "results": {
+        "lco_emb_text_lora": {
+          "i2t_recall_at_1": 0.577,
+          "t2i_recall_at_1": 0.45804,
+          "t2i_recall_at_5": 0.713
+        },
+        "linear_projection_text": {
+          "i2t_recall_at_1": 0.4102,
+          "t2i_recall_at_1": 0.32864,
+          "t2i_recall_at_5": 0.58088
+        },
+        "qwen2_5_vl_base": {
+          "i2t_recall_at_1": 0.3552,
+          "t2i_recall_at_1": 0.2552,
+          "t2i_recall_at_5": 0.4796
+        },
+        "vprobe_shuffled_pairs": {
+          "i2t_recall_at_1": 0.0108,
+          "t2i_recall_at_1": 0.0518,
+          "t2i_recall_at_5": 0.12384
+        },
+        "vref_seed21": {
+          "i2t_recall_at_1": 0.58,
+          "t2i_recall_at_1": 0.45716,
+          "t2i_recall_at_5": 0.71484
+        },
+        "vsoup_ref_4x_seed21": {
+          "i2t_recall_at_1": 0.5768,
+          "t2i_recall_at_1": 0.46608,
+          "t2i_recall_at_5": 0.72072
+        }
+      }
+    }
+  }
+}
